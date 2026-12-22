@@ -75,6 +75,7 @@ body.fac-nec .card{border-top-color:#2fbf71}
   <button data-g="army">Army</button>
   <button data-g="units">Units</button>
   <button data-g="rules">Rules</button>
+  <button data-g="tools">Tools</button>
 </nav>
 
 </div>
@@ -91,7 +92,7 @@ body.fac-nec .card{border-top-color:#2fbf71}
 #app{display:flex;flex-direction:column;height:100%}
 .subnav{display:flex;gap:6px;padding:8px 12px 0;background:var(--bg)}.subnav[hidden]{display:none}.subnav button{flex:1;background:var(--panel);border:1px solid var(--line);color:var(--mute);border-radius:999px;padding:8px 6px;font-size:13px;font-weight:600}.subnav button.on{color:var(--ink);border-color:var(--acc);background:rgba(var(--accrgb),.16)}
 main{flex:1;overflow-y:auto;padding:10px 12px 16px;-webkit-overflow-scrolling:touch}
-.tabs{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);background:var(--panel);padding-bottom:env(safe-area-inset-bottom)}
+.tabs{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--line);background:var(--panel);padding-bottom:env(safe-area-inset-bottom)}
 .tabs button{background:none;border:0;padding:10px 2px;font-size:13px;color:var(--mute);font-weight:600;border-top:3px solid transparent}
 .tabs button.on{color:var(--ink);border-top-color:var(--acc)}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:0 0 8px}
@@ -367,6 +368,8 @@ body.fac-gen .card.bt{background:#0a1220;border-color:#26405f;border-left-color:
 .wvowbox{border-color:var(--acc)}
 .wtodo{border-color:var(--acc)}.wtodo ul{margin:4px 0 0;padding-left:18px}.wtodo li{margin:3px 0;font-size:14px}
 .wtodo.ok{border-color:#3b8a4e}
+.wbody .tr{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:4px}
+.wbody .tr .big{font-family:var(--mono);font-weight:600;font-size:20px;line-height:1;flex:1;text-align:center}
 </style>
 
 <script>
@@ -705,7 +708,7 @@ function enhMax(){return A.size>=2000?4:2}
 /* ---------- RENDER ---------- */
 var main=$("#main"), tab="wiz", uFilter="All", shown={};
 
-var GRP={play:[["wiz","Guide"]],army:[["army","My list"],["match","Matchup"]],units:[["units","Datasheets"],["clash","Clash"]],rules:[["rules","Rules"],["cards","Mission cards"],["setup","Setup plan"],["game","Casualties"]]};
+var GRP={play:[["wiz","Guide"]],army:[["army","My list"],["match","Matchup"]],units:[["units","Datasheets"],["clash","Clash"]],rules:[["rules","Rules"],["cards","Mission cards"],["setup","Setup plan"],["game","Casualties"]],tools:[["dice","Dice"],["objs","Objectives"],["hist","History"]]};
 function grpOf(t){for(var g in GRP)if(GRP[g].some(function(x){return x[0]===t}))return g;return "army"}
 var LASTV={};
 function setTab(t){tab=t;var g=grpOf(t);LASTV[g]=t;$$("#tabs button").forEach(function(b){b.classList.toggle("on",b.dataset.g===g)});var sn=$("#subnav");if(GRP[g].length>1){sn.hidden=false;sn.innerHTML=GRP[g].map(function(x){return '<button data-v="'+x[0]+'" class="'+(x[0]===t?"on":"")+'">'+x[1]+'</button>'}).join("")}else{sn.hidden=true;sn.innerHTML=""}render();main.scrollTop=0}
@@ -3367,7 +3370,7 @@ main.addEventListener("click",function(e){
   else if(a==="sq"){var an=wAns(t.dataset.r,+t.dataset.c),qi=+t.dataset.q,ty=t.dataset.t;if(ty==="b")an[qi]=t.dataset.v==="1";else if(ty==="n")an[qi]=Math.max(0,(an[qi]||0)+(+t.dataset.d));else an[qi]=+t.dataset.v}
   else if(a==="br"){W.br[t.dataset.s]=!W.br[t.dataset.s]}
   else if(a==="reset"){if(!window._wr){window._wr=1;setTimeout(function(){window._wr=0;if(tab==="wiz")renderWiz()},3000);return renderWiz()}
-    window._wr=0;W.at="s:muster";W.first="";W.role="";W.dep="";W.twist="";W.sec="";W.cpd={};W.bs={};W.dn={};W.open={};W.res={};W.vp={};W.br={};W.mv={};W.chg={};W.eng={};W.cpo={};W.ocp=0;W.bst={};W.sc={};W.hand={};W.fx=[];W.pm="";W.pmx=false;W.menu=false;W.doc={};
+    window._wr=0;if(W.at==="end"&&!W.saved&&typeof wSaveBattle==="function")wSaveBattle();W.ov={};W.ove=0;W.obj=[];W.saved=0;W.at="s:muster";W.first="";W.role="";W.dep="";W.twist="";W.sec="";W.cpd={};W.bs={};W.dn={};W.open={};W.res={};W.vp={};W.br={};W.mv={};W.chg={};W.eng={};W.cpo={};W.ocp=0;W.bst={};W.sc={};W.hand={};W.fx=[];W.pm="";W.pmx=false;W.menu=false;W.doc={};
     S.round=1;S.cp=0;S.vow="";S.doc={Assault:false,Devastator:false,Tactical:false};S.phase=0;S.done={};S.once={};A.bat={hp:{},wm:{}};saveA();persist();wSave();renderWiz();main.scrollTop=0;return}
   wSave();renderWiz();main.scrollTop=st});
 function wChange(e){var t=e.target;
@@ -3669,6 +3672,192 @@ var wOppOld=wOpp;wOpp=function(r){return wOppOld(r)+wBsCard()};
 var wPhaseOld2=wPhase;wPhase=function(r,p){var h=wPhaseOld2(r,p);return p>=1?h+wBsCard():h};
 var wH2Old2=wH2;
 wH2=function(a,t){if(a==="bsm"){var id=+t.dataset.id;if(W.bs[id])delete W.bs[id];else W.bs[id]=1;return true}return wH2Old2(a,t)};
+
+/* ===== wiz4: opponent scorer, undo, battle history, keep-awake, Tools tab (dice, attack maths, objectives) ===== */
+W.ov=W.ov||{};W.ove=W.ove||0;W.obj=W.obj||[];W.saved=W.saved||0;
+var HIST=load("bc2.hist",[]);
+function hSave(){save("bc2.hist",HIST)}
+var UNDO=[];
+
+/* ---------- opponent scoring ---------- */
+function wOv(r){var o=W.ov[r]||[0,0];return o}
+function wOvR(r){var o=wOv(r),leg=(W.vp[r]||[0,0])[1]||0;return {p:Math.min(15,o[0]),s:Math.min(15,o[1]),leg:leg}}
+function wTotT(){var p=0,s=0,leg=0;for(var r=1;r<=5;r++){var x=wOvR(r);p+=x.p;s+=x.s;leg+=x.leg}
+  var P=Math.min(45,p+(W.ove||0)),S2=Math.min(45,s);return {p:P,s:S2,leg:leg,t:P+S2+leg}}
+var wTotOld=wTot;
+wTot=function(){var T=wTotOld();T.t=wTotT().t;return T};
+function wOppCard(r){var o=wOv(r),x=wOvR(r),T=wTotT();
+  function row(lab,i,cap){return '<div class="wq"><div class="wql">'+lab+'</div><div class="tr"><button class="btn sm" data-w="ov" data-r="'+r+'" data-i="'+i+'" data-d="-1">&minus;</button><div class="big">'+o[i]+'</div><button class="btn sm" data-w="ov" data-r="'+r+'" data-i="'+i+'" data-d="1">+</button></div>'+(o[i]>15?'<p class="foot" style="margin:2px 0 0">Counted as 15 (the most per round).</p>':'')+'</div>'}
+  return '<div class="card"><h2>Their VP this round</h2><p class="foot" style="margin:0 0 6px">I cannot see their cards, so enter what they scored, split the same way. Each is capped at 15 per round, 45 over the battle.</p>'
+   +row('Their primary',0)+row('Their secondary',1)
+   +'<p><b>Their round '+r+':</b> '+(x.p+x.s+x.leg)+'. <b>Running total:</b> '+T.t+' (primary '+T.p+' of 45, secondary '+T.s+' of 45'+(T.leg?', other '+T.leg:'')+').</p></div>'}
+var wVpOld2=wVp;
+wVp=function(r){var h=wVpOld2(r),i=h.indexOf('<div class="card"><h2>Their VP this round</h2>');
+  if(i<0)return h;var T=wTot(),x=wOvR(r);
+  return h.slice(0,i)+wOppCard(r)
+   +'<div class="card"><h2>Round '+r+' result</h2><p>You scored <b>'+(wPrimR(r)+wSecR(r))+'</b> (primary '+wPrimR(r)+', secondary '+wSecR(r)+'). They scored <b>'+(x.p+x.s+x.leg)+'</b>.</p><p><b>Running totals:</b> you '+(T.p+T.s)+' (primary '+T.p+' of 45, secondary '+T.s+' of 45), them '+T.t+'.</p>'+(r<5?'<p class="foot">Next is round '+(r+1)+'.</p>':'<p class="foot">That was the last round. Next is the final tally.</p>')+'</div>'};
+var wEndOld2=wEnd;
+wEnd=function(){var h=wEndOld2(),T=wTot(),bm=W.br.m?10:0,bt=W.br.t?10:0,fm=T.p+T.s+bm,ft=T.t+bt;
+  var oc='<div class="card"><h2>Their end-of-battle primary VP</h2><p class="foot" style="margin:0 0 6px">Points their primary card gives at the very end (not capped per round, but inside their 45).</p><div class="tr"><button class="btn sm" data-w="ove" data-d="-1">&minus;</button><div class="big">'+(W.ove||0)+'</div><button class="btn sm" data-w="ove" data-d="1">+</button></div></div>';
+  var sv='<div class="card"><h2>Save this battle</h2>'+(W.saved?'<p>Saved to your history. <b>'+fm+' to '+ft+'</b>.</p><div class="chips"><button class="btn sm" data-w="hsave">Update the saved score</button></div>':'<p class="foot" style="margin:0 0 6px">Keeps the score, missions and result in History (Tools tab).</p><button class="btn pri" data-w="hsave">Save to history</button>')+'</div>';
+  var j=h.indexOf('<div class="card"><button class="btn" data-w="reset">');
+  return j>-1?h.slice(0,j)+oc+sv+h.slice(j):h+oc+sv};
+
+/* ---------- battle history ---------- */
+function wSaveBattle(){var T=wTot(),bm=W.br.m?10:0,bt=W.br.t?10:0,fm=T.p+T.s+bm,ft=T.t+bt;
+  var rec={id:W.saved||Date.now(),d:new Date().toISOString(),army:(A&&A.name)||"Army",fac:(PACK&&PACK.name)||"",pm:W.pm||"",md:SU.mine||"",td:SU.theirs||"",
+    mine:fm,theirs:ft,p:T.p,s:T.s,br:bm,tp:wTotT().p,ts:wTotT().s,res:fm>ft?"W":fm<ft?"L":"D",role:W.role||"",dep:W.dep||"",tw:W.twist||""};
+  var k=-1;HIST.forEach(function(h,i){if(h.id===rec.id)k=i});
+  if(k>-1){rec.d=HIST[k].d;HIST[k]=rec}else HIST.unshift(rec);
+  W.saved=rec.id;hSave()}
+function histHtml(){var w=0,l=0,d=0;HIST.forEach(function(h){if(h.res==="W")w++;else if(h.res==="L")l++;else d++});
+  var h='<div class="card"><h2>Battle history</h2>'+(HIST.length?'<p style="font-size:18px;margin:4px 0"><b>'+w+'</b> won &middot; <b>'+l+'</b> lost &middot; <b>'+d+'</b> drawn</p><p class="foot" style="margin:0">Saved on this device only. The backup on the Army tab includes it.</p>':'<p>No battles saved yet. When you finish a game, tap Save to history on the final scores screen.</p>')+'</div>';
+  HIST.forEach(function(r){var dt=new Date(r.d),ds=dt.toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"});
+    h+='<div class="card"><h3>'+(r.res==="W"?"Win":r.res==="L"?"Loss":"Draw")+' &middot; '+r.mine+' to '+r.theirs+' <span class="mut" style="font-weight:400">'+esc(ds)+'</span></h3>'
+     +'<p class="foot" style="margin:2px 0">'+esc(r.army)+(r.fac?' ('+esc(r.fac)+')':'')+'</p>'
+     +(r.pm?'<p class="foot" style="margin:2px 0">Your primary: '+esc(r.pm)+'</p>':'')
+     +'<p class="foot" style="margin:2px 0">You: primary '+r.p+', secondary '+r.s+(r.br?', Battle Ready '+r.br:'')+'. Them: primary '+(r.tp||0)+', secondary '+(r.ts||0)+'.</p>'
+     +(r.td?'<p class="foot" style="margin:2px 0">Their Force Disposition: '+esc(r.td)+'</p>':'')
+     +'<button class="btn sm" data-h="del" data-id="'+r.id+'">'+(window._hd===r.id?'Tap again to delete':'Delete')+'</button></div>'});
+  return h}
+
+/* ---------- undo ---------- */
+function snapState(){var w={};Object.keys(W).forEach(function(k){if(k!=="menu")w[k]=W[k]});
+  return JSON.stringify({a:A&&A.id,W:w,S:S,SU:SU,bat:A&&A.bat})}
+function snapKey(s){var o=JSON.parse(s);delete o.W.at;return JSON.stringify(o)}
+var PRE=null;
+function preCapture(e){if(tab!=="wiz"&&tab!=="objs")return;PRE=snapState()}
+function postCapture(){if(PRE===null)return;var now=snapState(),pre=PRE;PRE=null;
+  if(snapKey(now)!==snapKey(pre)){UNDO.push(pre);if(UNDO.length>40)UNDO.shift();wUndoBtn()}}
+function wUndoBtn(){[].forEach.call(document.querySelectorAll("[data-w=undo],[data-w=undo2]"),function(b){b.disabled=!UNDO.length})}
+function wUndo(){var s=UNDO.pop();if(!s)return;var o=JSON.parse(s);
+  if(o.a!==(A&&A.id)){UNDO=[];return}
+  Object.keys(W).forEach(function(k){if(k!=="menu")delete W[k]});Object.keys(o.W).forEach(function(k){W[k]=o.W[k]});
+  Object.keys(S).forEach(function(k){delete S[k]});Object.keys(o.S).forEach(function(k){S[k]=o.S[k]});
+  Object.keys(SU).forEach(function(k){delete SU[k]});Object.keys(o.SU).forEach(function(k){SU[k]=o.SU[k]});
+  A.bat=o.bat||{hp:{},wm:{}};W.menu=false;
+  saveA();persist();suSave();wSave();if(tab==="objs")renderObjs();else{if(tab!=="wiz")setTab("wiz");else renderWiz()}wUndoBtn()}
+main.addEventListener("click",preCapture,true);
+main.addEventListener("change",preCapture,true);
+main.addEventListener("click",function(e){if(e.target.closest("[data-w=undo],[data-w=undo2]")){PRE=null;return}setTimeout(postCapture,0)});
+main.addEventListener("change",function(){setTimeout(postCapture,0)});
+var wStripOld2=wStrip;
+wStrip=function(q,i){return wStripOld2(q,i).replace('<button class="btn sm wjump" data-w="menu">','<button class="btn sm wjump" data-w="undo"'+(UNDO.length?'':' disabled')+'>Undo</button><button class="btn sm wjump" data-w="menu">')};
+var wH2Old3=wH2;
+wH2=function(a,t){
+  if(a==="undo"){wUndo();return true}
+  if(a==="ov"){var r=t.dataset.r,i=+t.dataset.i;W.ov[r]=W.ov[r]||[0,0];W.ov[r][i]=Math.max(0,W.ov[r][i]+(+t.dataset.d));return true}
+  if(a==="ove"){W.ove=Math.max(0,Math.min(45,(W.ove||0)+(+t.dataset.d)));return true}
+  if(a==="hsave"){wSaveBattle();return true}
+  return wH2Old3(a,t)};
+
+/* ---------- keep the screen awake ---------- */
+var WLK=null;
+function wake(){try{if(navigator.wakeLock&&!WLK&&document.visibilityState==="visible"){navigator.wakeLock.request("screen").then(function(l){WLK=l;l.addEventListener("release",function(){WLK=null})}).catch(function(){})}}catch(x){}}
+document.addEventListener("visibilitychange",wake);document.addEventListener("click",wake,{once:false});wake();
+
+/* ---------- objective tracker ---------- */
+var OBT=[["h","Your home"],["ho","Their home"],["c","Central"],["e","Expansion"]];
+function objNames(){var n={h:0,ho:0,c:0,e:0},o={};W.obj.forEach(function(x){n[x.t]++;x.n=n[x.t]});return n}
+function objSummary(){var mine=W.obj.filter(function(x){return x.c===1}),their=W.obj.filter(function(x){return x.c===2});
+  return {me:mine.length,them:their.length,meNH:mine.filter(function(x){return x.t!=="h"}).length,theirNH:their.filter(function(x){return x.t!=="ho"}).length,
+    central:mine.filter(function(x){return x.t==="c"}).length,theirHome:mine.some(function(x){return x.t==="ho"}),myHome:mine.some(function(x){return x.t==="h"})}}
+function objHint(){if(!W.obj.length)return '';var s=objSummary();
+  return '<p class="foot" style="margin:2px 0 6px"><b>From your objective tracker:</b> you hold '+s.me+' ('+s.meNH+' non-home'+(s.central?', '+s.central+' central':'')+(s.theirHome?', including their home':'')+'), they hold '+s.them+'.</p>'}
+function renderObjs(){
+  var nm=objNames(),s=objSummary();
+  var h='<div class="card"><h2>Objectives</h2><p class="foot" style="margin:0 0 6px">Add the objectives on your board (your layout card shows how many), then tap who controls each. I use this to give you the counts when you score.</p><div class="chips">'+OBT.map(function(t){return '<button class="btn sm" data-o="add" data-t="'+t[0]+'">+ '+t[1]+'</button>'}).join("")+'</div><button class="btn sm" data-w="undo2"'+(UNDO.length?'':' disabled')+' style="margin-top:8px">Undo</button></div>';
+  if(!W.obj.length)h+='<div class="card"><p>No objectives yet. A typical board has your home, their home and a few central and expansion objectives.</p></div>';
+  else{h+='<div class="card"><h2>Who holds what</h2>'+W.obj.map(function(x,i){var lab=OBT.filter(function(t){return t[0]===x.t})[0][1]+(["c","e"].indexOf(x.t)>-1?' '+x.n:'');
+      return '<div class="wq"><div class="wql">'+esc(lab)+'</div><div class="chips"><button data-o="ctl" data-i="'+i+'" data-v="1" aria-pressed="'+(x.c===1)+'">You</button><button data-o="ctl" data-i="'+i+'" data-v="0" aria-pressed="'+(!x.c)+'">Nobody</button><button data-o="ctl" data-i="'+i+'" data-v="2" aria-pressed="'+(x.c===2)+'">Them</button><button class="btn sm" data-o="rm" data-i="'+i+'" aria-label="Remove">Remove</button></div></div>'}).join("")+'</div>'
+    +'<div class="card"><h2>Right now</h2><p><b>You:</b> '+s.me+' objective'+(s.me===1?'':'s')+' ('+s.meNH+' not your home'+(s.central?', '+s.central+' central':'')+')'+(s.theirHome?'. You hold their home objective.':'')+'</p><p><b>Them:</b> '+s.them+' objective'+(s.them===1?'':'s')+' ('+s.theirNH+' not their home).</p><p class="foot">Control on the table is decided by Objective Control, so check the rules when it is close. This only records what you tell it.</p></div>'}
+  main.innerHTML='<div class="wbody">'+h+'</div>'}
+main.addEventListener("click",function(e){
+  var t=e.target.closest("button");if(!t||tab!=="objs")return;
+  if(t.dataset.w==="undo2"){wUndo();return}
+  var a=t.dataset.o;if(!a)return;
+  if(a==="add"){W.obj.push({t:t.dataset.t,c:t.dataset.t==="h"?1:t.dataset.t==="ho"?2:0})}
+  else if(a==="ctl"){W.obj[+t.dataset.i].c=+t.dataset.v}
+  else if(a==="rm"){W.obj.splice(+t.dataset.i,1)}
+  wSave();renderObjs()});
+var wPrimCardOld=wPrimCard;
+wPrimCard=function(r){var h=wPrimCardOld(r),hint=objHint();if(!hint)return h;var i=h.indexOf('</h2>');return i<0?h:h.slice(0,i+5)+hint+h.slice(i+5)};
+
+/* ---------- history tab ---------- */
+function renderHist(){main.innerHTML='<div class="wbody">'+histHtml()+'</div>'}
+main.addEventListener("click",function(e){
+  var t=e.target.closest("button");if(!t||tab!=="hist"||t.dataset.h!=="del")return;
+  var id=+t.dataset.id;
+  if(window._hd!==id){window._hd=id;setTimeout(function(){window._hd=0;if(tab==="hist")renderHist()},3000);return renderHist()}
+  window._hd=0;HIST=HIST.filter(function(r){return r.id!==id});hSave();renderHist()});
+
+/* ---------- dice and attack maths ---------- */
+function rd(n){if(window.crypto&&crypto.getRandomValues){var a=new Uint32Array(1);crypto.getRandomValues(a);return a[0]%n+1}return Math.floor(Math.random()*n)+1}
+var DC={n:4,t:0,log:[],out:""};
+function pexp(s){s=String(s||"").replace(/\s/g,"").toUpperCase();var m=s.match(/^(\d*)D(3|6)([+-]\d+)?$/);
+  if(m){var n=m[1]===""?1:+m[1],f=+m[2],b=m[3]?+m[3]:0;return {avg:n*(f+1)/2+b,roll:function(){var t=b;for(var i=0;i<n;i++)t+=rd(f);return Math.max(0,t)},ok:true}}
+  var v=parseFloat(s);if(!isNaN(v)&&/^\d+$/.test(s))return {avg:v,roll:function(){return v},ok:true};return {avg:0,roll:function(){return 0},ok:false}}
+function woundNeed(S,T){return S>=2*T?2:S>T?3:S===T?4:S*2<=T?6:5}
+var AC=loadAC();
+function loadAC(){return load("bc2.atk",{a:"10",hit:3,s:4,t:4,ap:0,sv:3,inv:0,dmg:"1",fnp:0})}
+function acSave(){save("bc2.atk",AC)}
+function pHit(need){return need>=7?0:Math.max(1/6,Math.min(5/6,(7-need)/6))}
+function saveNeed(sv,ap,inv){var n=sv+ap;if(inv&&inv<n)n=inv;return n}
+function pSave(sv,ap,inv){var n=saveNeed(sv,ap,inv);if(n>6)return 0;if(n<=2)return 5/6;return (7-n)/6}
+function acCalc(){var a=pexp(AC.a),d=pexp(AC.dmg),wn=woundNeed(AC.s,AC.t),ph=pHit(AC.hit),pw=pHit(wn),ps=pSave(AC.sv,AC.ap,AC.inv),pf=AC.fnp?pHit(AC.fnp):0;
+  var hits=a.avg*ph,wds=hits*pw,fail=wds*(1-ps),dmg=fail*d.avg*(1-pf);
+  return {a:a,d:d,wn:wn,ph:ph,pw:pw,ps:ps,pf:pf,hits:hits,wds:wds,fail:fail,dmg:dmg,sn:saveNeed(AC.sv,AC.ap,AC.inv)}}
+function acRoll(){var c=acCalc(),n=Math.max(0,Math.round(c.a.roll())),h=0,w=0,f=0,dm=0,rows=[];
+  for(var i=0;i<n;i++){var r=rd(6);if(r!==1&&(r===6||r>=AC.hit))h++;else continue;
+    var r2=rd(6);if(r2!==1&&(r2===6||r2>=c.wn))w++;else continue;
+    var r3=rd(6),sn=c.sn,saved=r3!==1&&sn<=6&&r3>=sn;
+    if(!saved){f++;var dd=c.d.roll();if(AC.fnp){var left=dd;for(var k=0;k<dd;k++){if(rd(6)>=AC.fnp)left--}dd=left}dm+=dd}}
+  return "Rolled "+n+" attack"+(n===1?"":"s")+": "+h+" hit, "+w+" wounded, "+f+" got through the save, "+dm+" damage."}
+function renderDice(){
+  var c=acCalc();
+  function opt(v,cur,lab){return '<option value="'+v+'"'+(String(cur)===String(v)?' selected':'')+'>'+lab+'</option>'}
+  function sel(id,cur,from,to,suf,none){var o='';if(none)o+=opt(0,cur,none);for(var i=from;i<=to;i++)o+=opt(i,cur,i+suf);return '<select id="'+id+'" data-ac="'+id.slice(3)+'">'+o+'</select>'}
+  var h='<div class="card"><h2>Roll dice</h2><div class="tr"><button class="btn sm" data-d="n-">&minus;</button><div class="big">'+DC.n+' D6</div><button class="btn sm" data-d="n+">+</button></div>'
+   +'<div class="wq"><div class="wql">Count rolls of at least</div><select id="dct" data-dc="t">'+opt(0,DC.t,'Just show the dice')+[2,3,4,5,6].map(function(v){return opt(v,DC.t,v+'+')}).join("")+'</select></div>'
+   +'<div class="chips"><button class="btn pri" data-d="roll">Roll '+DC.n+' D6</button><button class="btn" data-d="2d6">2D6</button><button class="btn" data-d="d3">D3</button><button class="btn" data-d="3d6">3D6</button></div>'
+   +(DC.out?'<div class="note" style="margin-top:8px">'+DC.out+'</div>':'')
+   +(DC.log.length?'<p class="foot" style="margin:6px 0 0">Earlier: '+DC.log.slice(1,5).map(esc).join(' &middot; ')+'</p>':'')+'</div>';
+  h+='<div class="card"><h2>Attack maths</h2><p class="foot" style="margin:0 0 6px">Works out the average result of one weapon against one target using the standard sequence: hit, wound, save, damage. It does not include special weapon rules or modifiers, so use it as a guide.</p>'
+   +'<div class="wq"><div class="wql">Attacks (a number, or D6, D3, 2D6+1)</div><input id="acA" data-ac="a" value="'+esc(AC.a)+'" inputmode="text" autocapitalize="characters" style="width:100%"></div>'
+   +'<div class="wq"><div class="wql">Hits on</div>'+sel("acHit",AC.hit,2,6,'+')+'</div>'
+   +'<div class="wq"><div class="wql">Weapon Strength</div>'+sel("acS",AC.s,1,24,'')+'</div>'
+   +'<div class="wq"><div class="wql">Target Toughness</div>'+sel("acT",AC.t,1,24,'')+'</div>'
+   +'<div class="wq"><div class="wql">Weapon AP</div><select id="acAp" data-ac="ap">'+[0,1,2,3,4,5,6].map(function(v){return opt(v,AC.ap,v?'-'+v:'0')}).join("")+'</select></div>'
+   +'<div class="wq"><div class="wql">Target Save</div>'+sel("acSv",AC.sv,2,7,'+')+'</div>'
+   +'<div class="wq"><div class="wql">Invulnerable save</div>'+sel("acInv",AC.inv,2,6,'+','None')+'</div>'
+   +'<div class="wq"><div class="wql">Damage (a number, or D6, D3, D6+1)</div><input id="acD" data-ac="dmg" value="'+esc(AC.dmg)+'" inputmode="text" autocapitalize="characters" style="width:100%"></div>'
+   +'<div class="wq"><div class="wql">Feel No Pain</div>'+sel("acFnp",AC.fnp,2,6,'+','None')+'</div>'
+   +(c.a.ok&&c.d.ok?'<div class="note"><p style="margin:0 0 4px"><b>Hits on '+AC.hit+'+, wounds on '+c.wn+'+, save '+(c.sn>6?'impossible':c.sn+'+ after AP'+(AC.inv&&AC.inv<=AC.sv+AC.ap?' (invulnerable used)':''))+'.</b> A roll of 1 always fails and a 6 always hits or wounds.</p><p style="margin:0">Average: <b>'+c.hits.toFixed(1)+'</b> hits, <b>'+c.wds.toFixed(1)+'</b> wounds, <b>'+c.fail.toFixed(1)+'</b> failed saves, <b>'+c.dmg.toFixed(1)+'</b> damage.</p></div>':'<p class="foot">Enter attacks and damage as a number or a dice expression like D6, D3, 2D6 or D6+1.</p>')
+   +'<div class="chips" style="margin-top:8px"><button class="btn pri" data-d="sim">Roll it for real</button></div>'
+   +(DC.sim?'<div class="note" style="margin-top:8px">'+esc(DC.sim)+'</div>':'')+'</div>';
+  main.innerHTML='<div class="wbody">'+h+'</div>'}
+main.addEventListener("click",function(e){
+  var t=e.target.closest("button");if(!t||tab!=="dice"||!t.dataset.d)return;
+  var a=t.dataset.d;
+  function out(txt){DC.out=txt;DC.log.unshift(txt.replace(/<[^>]+>/g,""))}
+  if(a==="n-")DC.n=Math.max(1,DC.n-1);
+  else if(a==="n+")DC.n=Math.min(60,DC.n+1);
+  else if(a==="roll"){var ds=[],ok=0;for(var i=0;i<DC.n;i++){var v=rd(6);ds.push(v);if(DC.t&&v>=DC.t)ok++}
+    out(ds.map(function(v){return '<b'+(DC.t&&v>=DC.t?' style="color:var(--gold)"':'')+'>'+v+'</b>'}).join(' ')+(DC.t?'<br>'+ok+' of '+DC.n+' scored '+DC.t+'+':'<br>Total '+ds.reduce(function(x,y){return x+y},0)))}
+  else if(a==="2d6"){var x=rd(6),y=rd(6);out('<b>'+x+'</b> + <b>'+y+'</b> = <b>'+(x+y)+'</b> (2D6)')}
+  else if(a==="3d6"){var x1=rd(6),y1=rd(6),z1=rd(6);out('<b>'+x1+'</b> + <b>'+y1+'</b> + <b>'+z1+'</b> = <b>'+(x1+y1+z1)+'</b> (3D6)')}
+  else if(a==="d3"){var v3=rd(3);out('D3: <b>'+v3+'</b>')}
+  else if(a==="sim"){DC.sim=acRoll()}
+  renderDice()});
+main.addEventListener("change",function(e){
+  var t=e.target;if(tab!=="dice")return;
+  if(t.dataset&&t.dataset.dc==="t"){DC.t=+t.value;return renderDice()}
+  if(t.dataset&&t.dataset.ac){var k=t.dataset.ac;AC[k]=(k==="a"||k==="dmg")?t.value:+t.value;acSave();DC.sim="";renderDice()}});
+
+/* ---------- Tools tab wiring ---------- */
+var renderOld4=render;
+render=function(){if(tab==="dice")return renderDice();if(tab==="objs")return renderObjs();if(tab==="hist")return renderHist();return renderOld4()};
+setTimeout(wUndoBtn,0);
 
 useFac((A&&A.fac)||"bt");
 setTab(tab);
