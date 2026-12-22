@@ -1635,7 +1635,7 @@ function renderCards(){syncFac();
   h+='<div class="card"><button class="btn sm" data-sc="reset-all">Clear all cards</button></div>';
   h+='<p class="foot">Unofficial fan guide. Card names and rules belong to Games Workshop. These are short summaries in my own words from the Wahapedia page for the 11th edition Mission Deck 2026-27, and they may have mistakes. The real cards and your official app win.</p>';
   main.innerHTML=h}
-function scRender(){var st=main.scrollTop,op=[].map.call(main.querySelectorAll("details"),function(d){return d.open});renderCards();[].forEach.call(main.querySelectorAll("details"),function(d,i){if(op[i])d.open=true});main.scrollTop=st}
+function scRender(){if(tab==="wiz"){var st0=main.scrollTop;renderWiz();main.scrollTop=st0;return}var st=main.scrollTop,op=[].map.call(main.querySelectorAll("details"),function(d){return d.open});renderCards();[].forEach.call(main.querySelectorAll("details"),function(d,i){if(op[i])d.open=true});main.scrollTop=st}
 function scDraw(p){
   var s=scSec(p),got=0,notes=[],tries=0;
   while(got<2&&s.deck.length&&tries<40){tries++;var i=s.deck.pop();
@@ -1643,7 +1643,7 @@ function scDraw(p){
     s.hand.push(i);got++}
   s.msg=notes.join(". ")}
 main.addEventListener("click",function(e){
-  if(tab!=="cards")return;
+  if(tab!=="cards"&&tab!=="wiz")return;
   var t=e.target.closest("button");if(!t||!t.dataset.sc)return;
   var a=t.dataset.sc,m;
   if(m=a.match(/^fd-([ab])-(.+)$/)){
@@ -3952,6 +3952,17 @@ var cSideRelic=cSide;
 cSide=function(u,si,lo){var d=cSideRelic(u,si,lo);if(u.id==="grim"&&relicOn()==="tough")d.T=u.T+1;return d};
 var cRunRelic=cRun;
 cRun=function(A,Dm,type,close){if(A.id==="grim"&&type==="m"&&relicOn()==="ap"){var B={};for(var k in A)B[k]=A[k];B.lo={n:A.lo.n,w:A.lo.w.map(function(w){if(w.t!=="m")return w;var c={};for(var k2 in w)c[k2]=w[k2];c.ap=w.ap-1;return c})};A=B}return cRunRelic(A,Dm,type,close)};
+
+/* ===== tactical secondary deck inside the Command phase ===== */
+var scDrawWiz=scDraw;
+scDraw=function(p){if(tab!=="wiz")return scDrawWiz(p);var sr=S.round;S.round=wRound();scDrawWiz(p);S.round=sr;S.done["w"+wRound()+"_sec"]=true;persist()};
+var wCommandSec=wCommand;
+wCommand=function(r){var h=wCommandSec(r);if(W.sec!=="tac")return h;
+  var s=scSec("a");s.mode="t";
+  var pane=scSecPane("a").replace(/^<div class="chips">[\s\S]*?<\/div>/,"");
+  var box='<div class="card"><h2>Your tactical secondary cards</h2>'+pane+'</div>';
+  var m='(see the setup rules).</label></div>';var i=h.indexOf(m);
+  return i<0?h+box:h.slice(0,i+m.length)+box+h.slice(i+m.length)};
 
 useFac((A&&A.fac)||"bt");
 setTab(tab);
