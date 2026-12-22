@@ -659,14 +659,15 @@ var PTS={
   var I=[["Intercessor Squad",80,1],["Assault Intercessor Squad",80,1],["Heavy Intercessor Squad",115,0],["Bladeguard Veteran Squad",null,1],["Infernus Squad",95,1],["Sternguard Veteran Squad",105,1],["Aggressor Squad",95,0],["Hellblaster Squad",115,0],["Desolation Squad",140,0],["Eradicator Squad (heavy bolters)",100,0],["Eradicator Squad (melta rifles)",110,0],["Eliminator Squad",85,0],["Incursor Squad",95,0],["Infiltrator Squad",85,0],["Reiver Squad",85,0],["Scout Squad",65,0],["Inceptor Squad",130,0],["Assault Intercessors with Jump Packs",90,0],["Terminator Squad",190,0],["Terminator Assault Squad",170,0],["Outrider Squad",90,0],["Invader ATVs",65,0]];
   var V=[["Rhino",75],["Drop Pod",60],["Ballistus Dreadnought",150],["Brutalis Dreadnought",160],["Redemptor Dreadnought",180],["Invictor Tactical Warsuit",145],["Land Raider",245],["Land Raider Crusader",220],["Land Raider Redeemer",260],["Land Speeder",115],["Storm Speeder Hailstrike",110],["Storm Speeder Hammerstrike",140],["Storm Speeder Thunderstrike",155],["Firestrike Servo-turrets",80],["Stormhawk Interceptor",155],["Stormtalon Gunship",165]];
   V.forEach(function(c){PTS[c[0]]={o:[["base",c[1]]],g:"Vehicles",bl:/Rhino|Drop Pod/.test(c[0])?1:0}});
-  var O=[["Company Heroes",135,0],["Tactical Squad",140,1],["Devastator Squad",120,0],["Centurion Assault Squad",150,0],["Centurion Devastator Squad",175,0],["Dreadnought",135,0],["Predator Annihilator",135,0],["Predator Destructor",140,0],["Vindicator",185,0],["Whirlwind",175,0],["Stormraven Gunship",280,0]];
-  O.forEach(function(c){PTS[c[0]]={o:[["base",c[1]]],g:"Older points data",bl:c[0]==="Tactical Squad"?1:0,sq:c[0]==="Tactical Squad"||c[0]==="Company Heroes"?1:0}});
+  var O=[["Company Heroes",135,0],["Centurion Assault Squad",150,0],["Centurion Devastator Squad",175,0],["Dreadnought",135,0],["Predator Annihilator",135,0],["Predator Destructor",140,0],["Vindicator",185,0],["Whirlwind",175,0],["Stormraven Gunship",280,0]];
+  O.forEach(function(c){PTS[c[0]]={o:[["base",c[1]]],g:"Older points data",bl:0,sq:c[0]==="Company Heroes"?1:0}});
   I.forEach(function(c){PTS[c[0]]={o:c[1]===null?[["3 models",95],["6 models",190]]:[["base size",c[1]]],sq:c[2],g:"Infantry"};if(/Intercessor Squad|Infiltrator|Incursor|Scout|Reiver/.test(c[0])&&c[0]!=="Heavy Intercessor Squad"&&c[0]!=="Assault Intercessors with Jump Packs")PTS[c[0]].bl=PTS[c[0]].bl});
   ["Intercessor Squad","Assault Intercessor Squad","Heavy Intercessor Squad"].forEach(function(n){PTS[n].bl=1});
 })();
 var ARM=load("templar.armies",null);
 if(!ARM||!ARM.lists||!ARM.lists.length){var first=load("templar.army",null)||{size:1000,list:[],warlord:0,det:"",enh:[],nid:1};first.id=1;first.name="My army";ARM={cur:1,lists:[first],nid:2}}
 var A=ARM.lists.filter(function(x){return x.id===ARM.cur})[0]||ARM.lists[0];
+(function(){var gone={"Tactical Squad":1,"Devastator Squad":1},ch=0;ARM.lists.forEach(function(l){var n=(l.list||[]).length;l.list=(l.list||[]).filter(function(x){return !gone[x.name]});if(l.list.length!==n)ch=1});if(ch)try{save("templar.armies",ARM)}catch(e){}})();
 ARM.cur=A.id;
 function saveA(){save("templar.armies",ARM)}
 function blank(f){return {size:1000,list:[],warlord:0,det:"",enh:[],nid:1,fac:f||"bt"}}
@@ -690,7 +691,7 @@ function enhOk(x,r){var p=PTS[x.name];if(!p||EPIC[x.name])return false;if(FAC!==
   if(r==="Sword Brethren"||r==="Crusader Squad")return x.name===(r==="Crusader Squad"?r:"Sword Brethren Squad");
   if(r==="Infantry")return p.s!=="Vehicles"&&p.g!=="Vehicles"&&(!ch||!hostOf(x));
   if(/Chaplain|Judiciar/.test(r))return /Chaplain|Judiciar|Execrator/.test(x.name);
-  var RX={"Ancient":/Ancient/,"Captain":/^Captain/,"Terminator":/Terminator/,"Tacticus":/Execrator|Intercessor Squad|Sternguard|Bladeguard|Infernus|Tactical Squad|Crusader Squad|Sword Brethren|^Captain|^Lieutenant$|^Marshal$|^Chaplain$|^Apothecary$|^Judiciar$|^Ancient$/,"Phobos":/Eliminator|Incursor|Infiltrator|Reiver|Phobos/,"Gravis":/Gravis|Heavy Intercessor|Aggressor|Eradicator/,"Dreadnought":/Dreadnought/,"Mounted":/Bike|Outrider|Invader ATV/,"Speeder":/Speeder/,"Apothecary Biologis":/^Apothecary Biologis$/,"Vehicle":/^(Land Raider|Repulsor|Gladiator|Predator|Vindicator|Whirlwind)/};
+  var RX={"Ancient":/Ancient/,"Captain":/^Captain/,"Terminator":/Terminator/,"Tacticus":/Execrator|Intercessor Squad|Sternguard|Bladeguard|Infernus|Crusader Squad|Sword Brethren|^Captain|^Lieutenant$|^Marshal$|^Chaplain$|^Apothecary$|^Judiciar$|^Ancient$/,"Phobos":/Eliminator|Incursor|Infiltrator|Reiver|Phobos/,"Gravis":/Gravis|Heavy Intercessor|Aggressor|Eradicator/,"Dreadnought":/Dreadnought/,"Mounted":/Bike|Outrider|Invader ATV/,"Speeder":/Speeder/,"Apothecary Biologis":/^Apothecary Biologis$/,"Vehicle":/^(Land Raider|Repulsor|Gladiator|Predator|Vindicator|Whirlwind)/};
   if(RX[r])return RX[r].test(x.name);
   return ch}
 function enhOpts(n,t){var r=((t||"").match(/\(\d+,\s*([^)]+)\)/)||[0,""])[1],cur=A.enhTo[n]||0,taken={};Object.keys(A.enhTo).forEach(function(k){if(k!==n)taken[A.enhTo[k]]=1});
@@ -844,7 +845,6 @@ var REC={
  "Bladeguard Veteran Squad":{lead:[["Marshal","+1 to hit in melee"],["Chaplain","Lance and battle-shock removal"],["Captain","picks a combat doctrine for the unit"]],sup:[["Bladeguard Ancient","built for this squad, with high Objective Control"],["Judiciar","gives Fights First"],["Apothecary","heals D3+1 wounds each Command phase"]]},
  "Infernus Squad":{lead:[["Chaplain","removes battle-shock and stays with the unit"],["Captain","picks a combat doctrine for the unit"],["Marshal","a solid all-round leader"]],sup:[["Lieutenant","copies the Captain's doctrine and gives Lethal Hits"],["Apothecary","heals D3+1 wounds each Command phase"],["Ancient","secures objectives"]]},
  "Sternguard Veteran Squad":{lead:[["Captain","a shooting doctrine for a shooting unit"],["Chaplain","removes battle-shock"],["Marshal","a solid all-round leader"]],sup:[["Lieutenant","copies the Captain's doctrine and gives Lethal Hits"],["Apothecary","heals D3+1 wounds each Command phase"],["Ancient","secures objectives"]]},
- "Tactical Squad":{lead:[["Captain","picks a combat doctrine for the unit"],["Chaplain","removes battle-shock"],["Marshal","a solid all-round leader"]],sup:[["Lieutenant","copies the Captain's doctrine"],["Ancient","secures objectives"],["Apothecary","heals D3+1 wounds each Command phase"]]}
 };
 function recList(sq,key){
   var r=REC[sq.name];if(!r)return [];
@@ -1144,8 +1144,6 @@ GU("Vindicator","Vehicles","Siege tank","9\"","11","2+","11","3","Siege tank wit
 GU("Whirlwind","Vehicles","Artillery tank","10\"","10","3+","11","3","Indirect fire rocket tank. Points from older data.","Whirlwind Vengeance launcher (72\", 6 shots, S8, Indirect Fire, Blast 2); storm bolter; hunter-killer.",["Punishing Bombardment: after shooting, a hit enemy Infantry unit takes a battle-shock roll.","Damaged 4, Deadly Demise D3.",CDOC]);
 GU("Stormraven Gunship","Vehicles","Flyer gunship","14\"","10","3+","14","0","Gunship carrying 12 infantry and a Dreadnought. Points from older data.","Twin assault cannon; twin multi-melta; Typhoon missile launcher; Stormstrike missile launcher; hurricane bolters.",["Armoured Resilience: attacks against it get -1 Damage.","Hover. Damaged 5, Deadly Demise D6.","Carries 12 infantry plus 1 Dreadnought; Jump Pack, Gravis and Terminator take 2 spaces, Centurions take 3."]);
 
-GU("Tactical Squad","Infantry","Battleline infantry","6\"","4","3+","2","2","The classic 10-man squad. Cheap, flexible, and it can split in two.","Boltgun (24\", 2 shots); bolt pistol; special or heavy weapon swaps such as meltagun (12\", S9, AP-4) or lascannon (48\"); Sergeant can swap for a power fist, thunder hammer or other weapons.",["Combat Squads: at Declare Battle Formations, it can split into two 5-model units.","Points come from older data, so check them."]);
-GU("Devastator Squad","Infantry","Fire support infantry","6\"","4","3+","2","1","5 to 10 marines with up to 4 heavy weapons. Best left standing still.","Boltgun; up to 4 heavy weapons from grav-cannon, heavy bolter, lascannon (48\", S12), missile launcher, multi-melta or plasma cannon.",["Signum: if the unit Remains Stationary, its ranged weapons gain Ignores Cover until your next Movement phase.","Armorium Cherub: once per battle, change one hit roll to an unmodified 6.","Points come from older data, so check them."]);
 GU("Lieutenant with Combi-weapon","Characters","Character (lone operative)","8\"","4","3+","4","1","A solo hunter that does not attach to squads and cannot be your Warlord. This card is from an older summary, so check the datasheet.","Combi-weapon (24\", 1 shot); paired combat blades (5 attacks, 2+ to hit).",["Feel No Pain 5+, Infiltrators, Lone Operative and Stealth.","Priority Target Identified: a once per battle ability listed on the datasheet.","Cannot be selected as your Warlord.",CDOC]);
 GU("Stormhawk Interceptor","Vehicles","Aircraft","-","9","3+","10","-","A fighter that hunts enemy flyers.","Twin assault cannon (24\", 6 shots, Sustained Hits 1); Skyhammer missile launcher (48\", Anti-Fly 2+); las-talon (36\", S10, AP-3).",["Interceptor: ranged attacks against units that can Fly get +1 to hit.","Aircraft with Fly. Deadly Demise D3.",CDOC]);
 GU("Stormtalon Gunship","Vehicles","Aircraft","-","8","3+","10","-","A gunship that shoots up ground targets.","Skyhammer missile launcher (48\", Anti-Fly 2+, Twin-linked); twin assault cannon (24\", 6 shots, Sustained Hits 1).",["Strafing Run: ranged attacks against units that cannot Fly get +1 to hit.","Aircraft with Fly. Deadly Demise D3."]);
@@ -2324,8 +2322,6 @@ GS("capterm","Captain in Terminator Armour",["INFANTRY","CHARACTER"],{T:6,sv:2,i
 GS("capphob","Captain in Phobos Armour",["INFANTRY","CHARACTER"],{T:4,sv:3,inv:4,w:5},75,[["Instigator bolt carbine, bolt pistol, combat knife",[gR("Instigator bolt carbine",'24"',2,2,5,-2,2,{rf:1,x:"Precision"}),gR("Bolt pistol",'12"',1,2,5,-1,1),gM("Combat knife",6,2,5,-1,1,{su:1,x:"Precision"})]]],
  ["Deep Strike, Infiltrators, Scouts 6\" and Stealth.","Precision is NOT in my numbers.",CAPW],"Wahapedia 11th edition datasheet, checked.");
 SQ("cend","Centurion Devastator Squad",["INFANTRY"],{T:7,sv:2,w:4},[[3,175],[6,350]],null,[gR("Centurion bolters",'24"',3,3,5,-1,1,{TW:1,rf:3}),gR("Grav-cannon",'24"',3,3,6,-1,3,{x:"Anti-Vehicle 2+"}),gM("Centurion fists",3,4,5,-1,2)],["Decimator Protocols: re-roll hit rolls of 1 (or all hits on enemies in range of an objective). NOT in my numbers.","Wargear swaps (missile launchers, twin heavy bolters, twin lascannons) are not modelled."],null,"Wahapedia 11th edition datasheet, checked. Only the standard loadout is counted.");
-SQ("dev","Devastator Squad",["INFANTRY"],{T:4,sv:3,w:2},[[5,120],[10,200]],null,[gR("Boltgun",'24"',2,3,4,0,1,{rf:1}),gM("Close combat weapon",2,3,4,0,1)],["Up to 4 models swap their boltgun for a heavy weapon (heavy bolter, lascannon, missile launcher, multi-melta, plasma cannon or grav-cannon, all BS 4+). NOT modelled, so this undercounts real firepower.","Armorium Cherub: once per battle, turn one hit roll into a 6."],null,"Wahapedia 11th edition faction pack datasheet, checked. Only boltguns are counted.");
-SQ("tact","Tactical Squad",["INFANTRY"],{T:4,sv:3,w:2},[[10,140]],null,[gR("Boltgun",'24"',2,3,4,0,1),gM("Close combat weapon",2,3,4,0,1)],["Special and heavy weapon swaps (plasma gun, meltagun, flamer, missile launcher and so on) are NOT modelled, so this undercounts real firepower.","Combat Squads: can split into two units of five before the game."],null,"Wahapedia 11th edition datasheet, checked. Only boltguns are counted.");
 SQ("cass","Centurion Assault Squad",["INFANTRY"],{T:7,sv:2,w:4},[[3,150],[6,300]],null,[gR("Centurion bolters",'24"',3,3,5,-1,1,{TW:1,rf:3}),gR("Twin flamer",'12"',3,0,4,0,1,{T:1,B:1,TW:1}),gM("Siege drills",3,3,10,-2,3,{TW:1})],["Annihilator Protocols: melee gets Sustained Hits 2 against Monsters, Vehicles and Fortifications (NOT in my numbers).","Twin meltagun swap is NOT modelled."],null,"Legends datasheet on Wahapedia. Ask your group whether Legends units are allowed.");
 SQ("heroes","Company Heroes",["INFANTRY"],{T:5,sv:3,w:4},[[4,135]],null,[gR("Master-crafted bolt rifle",'24"',2,3,5,-1,2,{rf:1}),gR("Master-crafted bolt pistol",'12"',1,3,5,-1,2),gM("Combat knife",5,3,5,-1,1)],["Command Squad: attacks against it get -1 to wound.","Raise the Banner: secures an objective it controls at the end of your Movement phase.","The Champion's master-crafted power weapon and the heavy bolter Veteran are NOT modelled (all four count as bolt rifle models)."],null,"Wahapedia 11th edition datasheet, checked. 135 points for the first unit, 155 for a second or later one.");
 GS("storm","Stormraven Gunship",["VEHICLE","FLY","TRANSPORT"],{T:10,sv:3,w:14},280,[["Default: 2 stormstrike launchers, twin assault cannon, typhoon (krak)",[gR("Stormstrike missile launcher (x2)",'48"',1,3,10,-2,3,{},2),gR("Twin assault cannon",'24"',6,3,6,-2,1,{TW:1,su:1}),gR("Typhoon missile launcher, krak",'48"',2,3,10,-2,"D3+3"),gM("Armoured hull",6,4,8,0,1)]],["Default with typhoon (frag)",[gR("Stormstrike missile launcher (x2)",'48"',1,3,10,-2,3,{},2),gR("Twin assault cannon",'24"',6,3,6,-2,1,{TW:1,su:1}),gR("Typhoon missile launcher, frag",'48"',6,3,4,-1,1,{B:2}),gM("Armoured hull",6,4,8,0,1)]],["Twin lascannon and twin multi-melta swaps",[gR("Stormstrike missile launcher (x2)",'48"',1,3,10,-2,3,{},2),gR("Twin lascannon",'48"',1,3,12,-3,"D3+3",{TW:1}),gR("Twin multi-melta",'18"',2,3,10,-3,"D3+2",{TW:1,x:"Melta 3"}),gM("Armoured hull",6,4,8,0,1)]]],
@@ -3281,7 +3277,7 @@ function wStrat(p){var L=stratsNow(p),Ar=curArmy();
   return h+L.map(function(x){var used=x.once&&(S.once||{})[x.n];
    return '<div class="stg"><div class="stt"><b>'+esc(x.n)+'</b><span class="kw ks">'+x.cp+'CP</span><span class="mut">'+esc(x.src)+'</span>'
     +(used?'<button class="btn sm" data-w="un" data-n="'+esc(x.n)+'" data-cp="'+x.cp+'">&#10003; Used, undo</button>':'<button class="btn sm" data-w="sp" data-cp="'+x.cp+'"'+(x.once?' data-n="'+esc(x.n)+'"':'')+(S.cp<x.cp?' disabled':'')+'>Use ('+x.cp+'CP)</button>')
-    +'</div><div class="mut" style="font-size:12px;margin-top:2px">'+esc(x.t)+(x.once?' Once per battle.':'')+'</div></div>'}).join("")+'</div>'}
+    +'</div><div class="mut" style="font-size:12px;margin-top:2px">'+esc(x.t)+(x.once&&!/once per battle/i.test(x.t)?' Once per battle.':'')+'</div></div>'}).join("")+'</div>'}
 function wSteps(r,p,skip){var ph=phAll()[p],h='',any=0;
   ph.steps.forEach(function(s,i){if(skip&&skip.test(s))return;any=1;var id="w"+r+"_"+p+"_"+i;h+='<div class="chk"><input type="checkbox" id="'+id+'" '+(S.done[id]?"checked":"")+'><label for="'+id+'">'+esc(s)+'</label></div>'});
   return {h:h,tip:ph.tip}}
@@ -3540,7 +3536,7 @@ function wCommand(r){var h='',isBt=FAC==="bt";
    else if(!free.length)h+='<p class="foot">All three doctrines are used. You get none this turn.</p>';
    else{h+='<p class="foot" style="margin:0 0 4px">Each one can be picked once per battle. Only the unused ones are shown.</p><div class="chips">'+free.map(function(d){return '<button data-w="doc" data-n="'+d[0]+'">'+d[0]+'</button>'}).join("")+'</div><div class="wdoc">'+free.map(function(d){return '<p><b>'+d[0]+':</b> '+esc(d[1])+' <span class="mut">'+esc(d[2].charAt(0).toUpperCase()+d[2].slice(1))+'</span></p>'}).join("")+'</div>'}
   }
-  if(W.sec==="tac")h+='<div class="chk"><input type="checkbox" id="w'+r+'_sec" '+(S.done["w"+r+"_sec"]?"checked":"")+'><label for="w'+r+'_sec">Tactical secondaries: draw your cards for this turn (see the setup rules).</label></div>';
+  if(W.sec==="tac")h+='<div class="chk"><input type="checkbox" id="w'+r+'_sec" '+(S.done["w"+r+"_sec"]?"checked":"")+'><label for="w'+r+'_sec">Tactical secondaries: draw your cards for this turn below.</label></div>';
   var st=wSteps(r,0);h+=st.h;
   h+='<h3>Battle-shock step</h3><p class="foot" style="margin:0 0 4px">Roll 2D6 for every unit that is battle-shocked or at or below half strength. Pass if the roll is at least its Leadership. A pass removes battle-shock. A fail makes the unit battle-shocked: OC is lost, stratagems cannot target it and it cannot start actions.'+(FAC==="tyr"?' Units in Synapse Range roll 3D6 instead.':'')+'</p>';
   var need=wAlive().filter(function(x){return W.bs[x.id]||wHalf(x)});
@@ -3549,7 +3545,7 @@ function wCommand(r){var h='',isBt=FAC==="bt";
   if(st.tip)h+='<p class="foot" style="margin-top:8px">'+esc(st.tip)+'</p>';
   h+='</div>';
   var rules=[Ar.det,Ar.det2].filter(Boolean).map(function(n){return DETS.filter(function(d){return d.n===n})[0]}).filter(Boolean);
-  if(rules.length)h+='<div class="card"><h2>Your detachment rule</h2>'+rules.map(function(d){return '<h3>'+esc(d.n)+'</h3><p>'+esc(d.rule)+'</p>'}).join("")+'</div>';
+  if(rules.length)h+=(r>1?'<details class="card"><summary><h2 style="display:inline">Your detachment rule</h2></summary>':'<div class="card"><h2>Your detachment rule</h2>')+rules.map(function(d){return '<h3>'+esc(d.n)+'</h3><p>'+esc(d.rule)+'</p>'}).join("")+(r>1?'</details>':'</div>');
   if(FAC==="nec")h+='<div class="card">'+necRP()+'</div>';
   if(FAC==="tyr")h+='<div class="card">'+necRP()+'</div>';
   h+=cmdAbilW();
@@ -3964,7 +3960,7 @@ wCommand=function(r){var h=wCommandSec(r);if(W.sec!=="tac")return h;
   var s=scSec("a");s.mode="t";
   var pane=scSecPane("a").replace(/^<div class="chips">[\s\S]*?<\/div>/,"");
   var box='<div class="card"><h2>Your tactical secondary cards</h2>'+pane+'</div>';
-  var m='(see the setup rules).</label></div>';var i=h.indexOf(m);
+  var m='below.</label></div>';var i=h.indexOf(m);
   return i<0?h+box:h.slice(0,i+m.length)+box+h.slice(i+m.length)};
 
 /* ===== Cards tab: everything in play right now ===== */
@@ -3988,6 +3984,11 @@ function renderHand(){syncFac();var r=wRound(),h='';
   main.innerHTML=h}
 var renderOld5=render;
 render=function(){if(tab==="hand")return renderHand();return renderOld5()};
+
+/* ===== tidy: doctrine tip repeats the doctrine cards; battle-shock card collapses ===== */
+var wBsCardOld=wBsCard;
+wBsCard=function(){var h=wBsCardOld();return h?h.replace('<div class="card"><h2>Hit by a battle-shock effect?</h2>','<details class="card"><summary><h2 style="display:inline">Hit by a battle-shock effect?</h2></summary>').replace(/<\/div><\/div>$/,'</div></details>'):h};
+PHASES[0].tip="";
 
 useFac((A&&A.fac)||"bt");
 setTab(tab);
