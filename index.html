@@ -642,23 +642,23 @@ var PTS={
  "Crusade Ancient":{o:[["1 model",40]],ch:1,sup:1},
  "Impulsor":{o:[["1 model",90]],bl:1},
  "Repulsor":{o:[["1 model",200]]},
- "Repulsor Executioner":{o:[["1 model",280]]},
- "Gladiator Lancer":{o:[["1 model",165]]},
+ "Repulsor Executioner":{o:[["1 model",270]]},
+ "Gladiator Lancer":{o:[["1 model",160]]},
  "Gladiator Reaper":{o:[["1 model",165]]},
- "Gladiator Valiant":{o:[["1 model",145]]}
+ "Gladiator Valiant":{o:[["1 model",165]]}
 };
 
 /* Generic Adeptus Astartes units a Black Templars army may take. Points: Space Marines data v995, base squad size only. */
 (function(){
   Object.keys(PTS).forEach(function(n){var q=PTS[n];q.g="Black Templars";q.s=q.ch?"Characters":/Impulsor|Repulsor|Gladiator/.test(n)?"Vehicles":"Infantry"});
-  var C=[["Captain",90,{lead:1}],["Captain in Gravis Armour",90,{}],["Techmarine",55,{lead:1}],["Chaplain",60,{lead:1}],["Chaplain in Terminator Armour",75,{}],["Chaplain on Bike",75,{}],["Chaplain with Jump Pack",75,{}],["Judiciar",50,{sup:1}],["Lieutenant",50,{sup:1}],["Lieutenant in Phobos Armour",40,{}],["Captain with Jump Pack",90,{}],["Captain on Bike",110,{}],["Ancient",40,{sup:1}],["Ancient in Terminator Armour",75,{}],["Bladeguard Ancient",70,{}],["Apothecary",45,{sup:1}],["Apothecary Biologis",60,{}],["Lieutenant with Combi-weapon",85,{}]];
+  var C=[["Captain",90,{lead:1}],["Captain in Gravis Armour",90,{}],["Techmarine",55,{lead:1}],["Chaplain",60,{lead:1}],["Chaplain in Terminator Armour",75,{}],["Chaplain on Bike",85,{}],["Chaplain with Jump Pack",75,{}],["Judiciar",50,{sup:1}],["Lieutenant",50,{sup:1}],["Lieutenant in Phobos Armour",40,{}],["Captain with Jump Pack",90,{}],["Captain on Bike",110,{}],["Ancient",40,{sup:1}],["Ancient in Terminator Armour",95,{}],["Bladeguard Ancient",70,{}],["Apothecary",45,{sup:1}],["Apothecary Biologis",60,{}],["Lieutenant with Combi-weapon",85,{}]];
   C.forEach(function(c){var p={o:[["base size",c[1]]],ch:1,g:"Characters"};for(var k in c[2])p[k]=c[2][k];PTS[c[0]]=p});
-  var I=[["Intercessor Squad",85,1],["Assault Intercessor Squad",85,1],["Heavy Intercessor Squad",115,0],["Bladeguard Veteran Squad",null,1],["Infernus Squad",95,1],["Sternguard Veteran Squad",105,1],["Aggressor Squad",90,0],["Hellblaster Squad",115,0],["Desolation Squad",140,0],["Eradicator Squad (heavy bolters)",100,0],["Eradicator Squad (melta rifles)",100,0],["Eliminator Squad",85,0],["Incursor Squad",90,0],["Infiltrator Squad",85,0],["Reiver Squad",85,0],["Scout Squad",65,0],["Inceptor Squad",130,0],["Assault Intercessors with Jump Packs",95,0],["Terminator Squad",190,0],["Terminator Assault Squad",170,0],["Outrider Squad",80,0],["Invader ATVs",65,0]];
-  var V=[["Rhino",70],["Drop Pod",60],["Ballistus Dreadnought",150],["Brutalis Dreadnought",160],["Redemptor Dreadnought",170],["Invictor Tactical Warsuit",135],["Land Raider",245],["Land Raider Crusader",220],["Land Raider Redeemer",245],["Land Speeder",105],["Storm Speeder Hailstrike",110],["Storm Speeder Hammerstrike",140],["Storm Speeder Thunderstrike",140],["Firestrike Servo-turrets",80],["Stormhawk Interceptor",155],["Stormtalon Gunship",165]];
+  var I=[["Intercessor Squad",80,1],["Assault Intercessor Squad",80,1],["Heavy Intercessor Squad",115,0],["Bladeguard Veteran Squad",null,1],["Infernus Squad",95,1],["Sternguard Veteran Squad",105,1],["Aggressor Squad",95,0],["Hellblaster Squad",115,0],["Desolation Squad",140,0],["Eradicator Squad (heavy bolters)",100,0],["Eradicator Squad (melta rifles)",110,0],["Eliminator Squad",85,0],["Incursor Squad",95,0],["Infiltrator Squad",85,0],["Reiver Squad",85,0],["Scout Squad",65,0],["Inceptor Squad",130,0],["Assault Intercessors with Jump Packs",90,0],["Terminator Squad",190,0],["Terminator Assault Squad",170,0],["Outrider Squad",90,0],["Invader ATVs",65,0]];
+  var V=[["Rhino",75],["Drop Pod",60],["Ballistus Dreadnought",150],["Brutalis Dreadnought",160],["Redemptor Dreadnought",180],["Invictor Tactical Warsuit",145],["Land Raider",245],["Land Raider Crusader",220],["Land Raider Redeemer",260],["Land Speeder",115],["Storm Speeder Hailstrike",110],["Storm Speeder Hammerstrike",140],["Storm Speeder Thunderstrike",155],["Firestrike Servo-turrets",80],["Stormhawk Interceptor",155],["Stormtalon Gunship",165]];
   V.forEach(function(c){PTS[c[0]]={o:[["base",c[1]]],g:"Vehicles",bl:/Rhino|Drop Pod/.test(c[0])?1:0}});
   var O=[["Company Heroes",135,0],["Tactical Squad",140,1],["Devastator Squad",120,0],["Centurion Assault Squad",150,0],["Centurion Devastator Squad",175,0],["Dreadnought",135,0],["Predator Annihilator",135,0],["Predator Destructor",140,0],["Vindicator",185,0],["Whirlwind",175,0],["Stormraven Gunship",280,0]];
   O.forEach(function(c){PTS[c[0]]={o:[["base",c[1]]],g:"Older points data",bl:c[0]==="Tactical Squad"?1:0,sq:c[0]==="Tactical Squad"||c[0]==="Company Heroes"?1:0}});
-  I.forEach(function(c){PTS[c[0]]={o:c[1]===null?[["3 models",90],["6 models",170]]:[["base size",c[1]]],sq:c[2],g:"Infantry"};if(/Intercessor Squad|Infiltrator|Incursor|Scout|Reiver/.test(c[0])&&c[0]!=="Heavy Intercessor Squad"&&c[0]!=="Assault Intercessors with Jump Packs")PTS[c[0]].bl=PTS[c[0]].bl});
+  I.forEach(function(c){PTS[c[0]]={o:c[1]===null?[["3 models",95],["6 models",190]]:[["base size",c[1]]],sq:c[2],g:"Infantry"};if(/Intercessor Squad|Infiltrator|Incursor|Scout|Reiver/.test(c[0])&&c[0]!=="Heavy Intercessor Squad"&&c[0]!=="Assault Intercessors with Jump Packs")PTS[c[0]].bl=PTS[c[0]].bl});
   ["Intercessor Squad","Assault Intercessor Squad","Heavy Intercessor Squad"].forEach(function(n){PTS[n].bl=1});
 })();
 var ARM=load("templar.armies",null);
