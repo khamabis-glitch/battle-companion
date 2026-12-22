@@ -2063,6 +2063,7 @@ CU({id:"tlict",side:"tyr",n:"Lictor",kw:["INFANTRY"],T:6,sv:4,w:6,sz:[[1,60]],lo
 CU({id:"tnlict",side:"tyr",n:"Neurolictor",kw:["INFANTRY"],T:5,sv:4,inv:4,w:7,sz:[[1,80]],lo:[{n:"Piercing claws and talons",w:[TM("Piercing claws and talons",6,2,6,-2,1,{x:"Precision"},1)]}],ab:["Neural Disruption: an enemy within 12\" takes a Battle-shock test (NOT in my numbers).","Psychological Saboteur (aura): Battle-shocked enemies within 12\" get -1 to hit.","4+ invulnerable save (counted)."]});
 CU({id:"tpyro",side:"tyr",n:"Pyrovores",kw:["INFANTRY"],T:6,sv:3,w:5,sz:[[1,40],[2,70],[3,100]],lo:[{n:"Flamespurts",w:[TR("Flamespurt",'12"',"D6+1",4,6,-1,1,{T:1,TW:1,x:"Ignores Cover"},[1,2,3]),TM("Chitin-barbed limbs",2,4,5,0,1,{},[1,2,3])]}],ab:["Burning Spray: after shooting, an enemy unit hit loses the Benefit of Cover. Deadly Demise 1. Harvester.",TSYC]});
 CU({id:"tven",side:"tyr",n:"Venomthropes",kw:["INFANTRY","FLY"],T:5,sv:4,w:3,sz:[[3,85],[6,140]],lo:[{n:"Toxic lashes",w:[TM("Toxic lashes",5,3,3,0,1,{an:[["INFANTRY",2]]},[3,6])]}],ab:["Stealth. Foul Spores (aura): friendly Tyranids within 6\" get Stealth (NOT in my numbers).",TSYC]});
+CU({id:"tmal",side:"tyr",n:"Malanthrope",kw:["INFANTRY","CHARACTER","FLY"],T:5,sv:4,w:10,sz:[[1,75]],lo:[{n:"Grasping tail",w:[TM("Grasping tail",4,4,5,0,2)]}],ab:["Stealth. Leads Venomthropes only. Prey Adaptation lets the led unit choose Sustained Hits 1, Lance or Lethal Hits in melee (NOT in my numbers).",TSYC]});
 CU({id:"tleap",side:"tyr",n:"Von Ryan's Leapers",kw:["INFANTRY"],T:5,sv:4,inv:6,w:3,sz:[[3,55],[6,105]],lo:[{n:"Leaper's talons",w:[TM("Leaper's talons",6,3,5,-1,1,{},[3,6])]}],ab:["Fights First, Infiltrators, Stealth. 6+ invulnerable save (counted).",TSYC]});
 CU({id:"trip",side:"tyr",n:"Ripper Swarms",kw:["SWARM"],T:2,sv:6,w:4,sz:[[1,30],[2,40],[3,50]],
  lo:[{n:"Claws and teeth",w:[TM("Chitinous claws and teeth",6,5,2,0,1,{su:1},[1,2,3])]},
@@ -2290,7 +2291,7 @@ GS("ssh2","Storm Speeder Hammerstrike",["VEHICLE","FLY"],{T:9,sv:3,w:11},140,[["
 GS("sst","Storm Speeder Thunderstrike",["VEHICLE","FLY"],{T:9,sv:3,w:11},155,[["Stormfury, Icarus pod, las-talon",[gR("Stormfury missile launcher",'48"',2,3,10,-3,"D3+3"),gR("Icarus rocket pod",'24"',6,3,6,-1,2,{an:[["FLY",2]]}),gR("Las-talon",'36"',2,3,10,-3,"D3+3")]]],["Toughness and wounds are assumed to match the Hailstrike."]);
 GS("stal","Stormtalon Gunship",["VEHICLE","FLY"],{T:8,sv:3,w:10},165,[["Skyhammer and twin assault cannon",[gR("Skyhammer missile launcher",'48"',3,3,8,-1,2,{TW:1}),gR("Twin assault cannon",'24"',6,3,6,-2,1,{TW:1,su:1}),gM("Armoured hull",3,4,6,0,1)]]]);
 GS("stah","Stormhawk Interceptor",["VEHICLE","FLY","AIRCRAFT"],{T:9,sv:3,w:10},155,[["Stormcannon, las-talon, skyhammer, assault cannon",[gR("Icarus stormcannon",'48"',6,3,7,-1,2),gR("Las-talon",'36"',2,3,10,-3,"D3+3"),gR("Skyhammer missile launcher",'48"',3,3,8,-1,2),gR("Twin assault cannon",'24"',6,3,6,-2,1,{TW:1,su:1})]]]);
-GS("atv","Invader ATVs",["VEHICLE"],{T:5,sv:3,w:8},60,[["Gatling, bolt pistol, melee",[gR("Onslaught gatling cannon",'24"',8,3,5,0,1,{D:1}),gR("Bolt pistol",'12"',1,3,4,0,1),gM("Close combat weapon",5,3,4,0,1)]]],["I guessed the standard loadout, so check yours."]);
+GS("atv","Invader ATVs",["VEHICLE"],{T:6,sv:3,w:8},65,[["Gatling, bolt pistol, melee",[gR("Onslaught gatling cannon",'24"',8,3,5,-1,1,{D:1}),gR("Bolt pistol",'12"',1,3,5,-1,1),gM("Armoured impact",4,3,5,0,1)]]],["I guessed the standard loadout, so check yours."]);
 /* ---- squads ---- */
 var rfl=function(md){return gR("Bolt rifle, "+(md?"Focused Fire":"Saturation"),'24"',md?1:2,3,md?6:5,-1,md?2:1,{rf:1,md:md})};
 SQ("int","Intercessor Squad",["INFANTRY"],{T:5,sv:3,w:2},[[5,80],[10,150]],null,[rfl(0),rfl(1),gM("Knives and fists",3,3,5,0,1)],["Bolter Discipline and Tactical Mainstay (see the datasheet)."],[SAT,FOC]);
@@ -2416,7 +2417,7 @@ GX("capg",[gR("Boltstorm gauntlet",'12"',3,2,5,-1,1,{x:"Close-quarters"}),gM("Bo
 GX("redem",[gR("Fragstorm grenade launcher",'18"',6,3,4,-1,1,{B:1}),gR("Icarus rocket pod",'24"',3,3,6,-1,2),gR("Macro plasma incinerator, supercharge",'36"',"D3+3",3,10,-4,3,{B:1,x:"Hazardous"})]);
 GX("rhino",[gR("Hunter-killer missile",'48"',1,2,14,-3,"D3+3",{x:"One shot"})]);
 GX("erm",[gR("Multi-melta",'18"',2,3,10,-3,"D3+2",{me:3})]);
-GX("atv",[gR("Multi-melta",'18"',2,3,9,-4,"D6",{me:2})]);
+GX("atv",[gR("Multi-melta",'18"',2,3,10,-3,"D3+2",{me:3})]);
 GX("ltp",[gR("Master-crafted bolt carbine",'24"',2,2,5,-1,2,{rf:1,x:"Assault"})]);
 var WOPT={
  "Crusader Squad":["Initiates (5 in a 10-model squad, 11 in a 20-model one) can swap the bolt rifle for a heavy bolt pistol and chainsword.","Power fists and pyreblasters are limited to 2 per 10 models, together. Those Initiates swap the bolt rifle for heavy bolt pistol and power fist, or for a pyreblaster.","Neophytes (4 in a 10-model squad, 8 in a 20-model one) can swap bolt pistol and chainsword for a shotgun and combat knife.","The Sword Brother can swap the heavy bolt pistol for a hand flamer."],
@@ -2933,6 +2934,7 @@ TU("Gargoyles","Battleline (infantry, flier)",12,3,"6+",1,2,"","Infantry","Flyin
 TU("Genestealers","Infantry",8,4,"5+",2,1,"5+","Infantry","Fast, hard-hitting melee infantry that scout forward.",["Scouts 8\u2033.","Vanguard Predator: re-roll hit rolls of 1, and wound rolls of 1 against targets near an objective.",TSY,"Led by a Broodlord."]);
 TU("Tyranid Warriors with Melee Bio-weapons","Infantry (Synapse)",6,5,"4+",3,2,"","Infantry","Tough melee leader-beasts that also give you Synapse.",["Adaptive Instincts: once per turn, choose +1 Strength in melee or +1 Toughness.",TSH,"1 Prime and 2 to 5 Warriors."]);
 TU("Tyranid Warriors with Ranged Bio-weapons","Infantry (Synapse)",6,5,"4+",3,2,"","Infantry","Shooting leader-beasts and Synapse providers.",["Adaptable Predators: can shoot and declare a charge after falling back.",TSH,"1 Prime and 2 to 5 Warriors."]);
+TU("Malanthrope","Character (infantry, flier)",6,5,"4+",10,3,"","Characters","Boosts a Venomthropes unit and can hunt for objectives with its high OC.",["Stealth.","Enhanced Toxic Miasma: while it leads a unit, that unit\u2019s Foul Spores aura reaches 9\u2033.","Prey Adaptation: when its unit is picked to fight, choose Sustained Hits 1, Lance or Lethal Hits for the unit\u2019s melee weapons until the end of the phase.","Leads Venomthropes only. "+TSH]);
 TU("Tyrant Guard","Infantry",6,8,"3+",4,1,"","Infantry","Heavy bodyguards for Hive Tyrants.",["Guardian Organism: a Character leading the unit gets Feel No Pain 5+.",TSY,"Led by a Hive Tyrant, Neurotyrant or The Swarmlord."]);
 TU("Neurogaunts","Infantry",6,3,"6+",1,1,"","Infantry","Cheap bodies that extend Synapse.",["Neurocytes: while in Synapse Range of another Tyranid unit, the unit counts as having Synapse.",TSY,"11 to 22 models (includes Nodebeasts). Led by a Neurotyrant."]);
 TU("Zoanthropes","Infantry (psyker, flier)",5,5,"5+",3,1,"4+","Infantry","Psychic shooters that give nearby units a 6+ invulnerable.",["Warp Field (aura): friendly Tyranids within 6\u2033 get a 6+ invulnerable save.","Spirit Leech (aura): enemies within 6\u2033 that fail Battle-shock take D3 mortal wounds.",TSH,"Led by a Neurotyrant."]);
@@ -2976,7 +2978,7 @@ TU("Tyrannocyte","Dedicated Transport",8,9,"3+",10,2,"","Monsters","Drops a unit
 var TPT={
  "Deathleaper":[80,"ch,uniq,vi"],"Old One Eye":[140,"lead,uniq,mon"],"The Red Terror":[120,"ch,uniq,mon,vi"],"The Swarmlord":[210,"lead,uniq,mon,syn,psy"],
  "Broodlord":[85,"lead,syn,psy,vi"],"Parasite of Mortrex":[65,"ch,syn,vi"],"Tyranid Prime with Lash Whip":[75,"lead,syn"],"Winged Tyranid Prime":[65,"lead,syn"],
- "Hive Tyrant":[195,"lead,mon,syn,psy"],"Winged Hive Tyrant":[185,"ch,mon,syn,psy,vi"],"Neurotyrant":[120,"lead,mon,syn,psy"],"Tervigon":[150,"ch,mon,syn,psy"]
+ "Hive Tyrant":[195,"lead,mon,syn,psy"],"Winged Hive Tyrant":[185,"ch,mon,syn,psy,vi"],"Neurotyrant":[120,"lead,mon,syn,psy"],"Tervigon":[150,"ch,mon,syn,psy"],"Malanthrope":[75,"lead,syn"]
 };
 var TPS={
  "Hormagaunts":[[["10 models",70],["20 models",120]],"bl,sq"],"Termagants":[[["10 models",55],["20 models",110]],"bl,sq"],"Gargoyles":[[["10 models",75],["20 models",150]],"bl,sq"],
@@ -2993,7 +2995,7 @@ var TYR_EPIC={"Deathleaper":1,"Old One Eye":1,"The Red Terror":1,"The Swarmlord"
 var TLEADS={
  "Tyranid Prime with Lash Whip":["Hormagaunts","Termagants","Tyranid Warriors with Melee Bio-weapons","Tyranid Warriors with Ranged Bio-weapons"],
  "Winged Tyranid Prime":["Gargoyles","Tyranid Warriors with Melee Bio-weapons","Tyranid Warriors with Ranged Bio-weapons"],
- "Broodlord":["Genestealers"],"Hive Tyrant":["Tyrant Guard"],"The Swarmlord":["Tyrant Guard"],"Neurotyrant":["Neurogaunts","Tyrant Guard","Zoanthropes"],"Old One Eye":["Carnifexes"]
+ "Broodlord":["Genestealers"],"Hive Tyrant":["Tyrant Guard"],"The Swarmlord":["Tyrant Guard"],"Neurotyrant":["Neurogaunts","Tyrant Guard","Zoanthropes"],"Malanthrope":["Venomthropes"],"Old One Eye":["Carnifexes"]
 };
 var TDETS=[
  {n:"Invasion Fleet",dp:"3 DP",rule:"Hyper-adaptations: at the start of battle round 1 pick one for your Tyranids: Swarming Instincts (Sustained Hits 1 against Infantry and Swarm), Hyper-aggression (Lethal Hits against Monsters and Vehicles) or Hive Predators (Precision on critical hits against Characters).",vows:[],
