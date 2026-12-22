@@ -1491,35 +1491,35 @@ function scSave(){save("templar.cards",SC)}
 var FDORD=["Take and Hold","Purge the Foe","Disruption","Reconnaissance","Priority Assets"];
 var PMS={
  "Take and Hold":[
-  ["Battlefield Dominance","Rounds 1 and 2: 2VP for holding more objectives than they do. From round 2: 3VP per objective you hold, plus extra for non-home objectives while you keep your home objective."],
+  ["Battlefield Dominance","Rounds 1 and 2: 2VP for holding more objectives than they do. From round 2: 3VP per objective you hold, plus 2VP more for each non-home one while you control your home objective."],
   ["Immovable Object","3VP for a central objective at the end of your turn. Rounds 2 to 4: 5VP per non-home objective at the end of your Command phase (round 5: end of turn)."],
   ["Determined Acquisition","2VP for non-home objectives you newly take. From round 2: 3VP per objective held, plus 3VP each for ones in their territory."],
-  ["Purge and Secure","3VP for destroying enemies near objectives and 3VP for a non-home objective you newly gained (any round). From round 2: 4VP per non-home objective held."],
+  ["Purge and Secure","3VP for destroying enemies near objectives. From round 2: 4VP per non-home objective held, and 3VP for a non-home objective you newly gained."],
   ["Inescapable Dominion","4VP for holding three or more objectives. From round 2: 5VP for two or more, 4VP for more than they hold, and 5VP at the end for their home objective."]],
  "Purge the Foe":[
-  ["Unstoppable Force","3VP for enemy units destroyed this turn and 3VP for a non-home objective you newly gained (any round). From round 2: 4VP per non-home objective held. 5VP at the end for a central objective."],
-  ["Meatgrinder","3VP for destroyed enemy units. From round 2: 4VP for objectives, 5VP if more enemies died this turn than your units last turn, and 5VP at the end for their home objective."],
+  ["Unstoppable Force","3VP for enemy units destroyed this turn. From round 2: 4VP per non-home objective held, and 3VP for a non-home objective you newly gained. 5VP at the end for a central objective."],
+  ["Meatgrinder","3VP for destroyed enemy units. From round 2: 4VP if you hold a non-home objective, and at the end of each of your turns from round 2: 5VP if more enemies died than your units last turn and 5VP for their home objective."],
   ["Punishment","Condemn enemy units each turn and score 5VP if they leave the battlefield. From round 2: 4VP for objectives and 5VP for more than they hold. 8VP at the end for their home objective."],
-  ["Consecrate","Destroying units creates consecration units that mark objectives. 3VP for one or two consecrated, 6VP for three or more. From round 2: 4VP for objectives and 4VP for more than they hold."],
+  ["Consecrate","Destroying units creates consecration units that mark objectives. 3VP for one or two consecrated, 6VP for three or more. From round 2: 4VP for objectives and 4VP for more than they hold. 5VP at the end if their home objective is consecrated."],
   ["Destroyer\u2019s Wrath","3VP for destroyed enemy units. From round 2: 4VP for objectives, 6VP for more than they hold, and 4VP if more enemies died this turn than your units last turn."]],
  "Disruption":[
   ["Death Trap","2VP per terrain area you trap this turn (+3VP if it holds an objective) and 3VP for enemies destroyed in trapped areas. From round 2: 4VP for objectives."],
-  ["Delaying Action","2VP per enemy destroyed. From round 2: 4VP for non-home objectives and 3VP for central and expansion objectives."],
+  ["Delaying Action","2VP per enemy destroyed. From round 2: 4VP for a non-home objective, and 3VP at the end of your turn if you hold a central and an expansion objective."],
   ["Outmanoeuvre","10VP for holding their home objective. Objectives are worth 4VP each in round 1, 5VP in rounds 2 and 3, and 6VP from round 4."],
   ["Smoke and Mirrors","2VP per decoyed objective (+2VP in their territory). From round 2: 4VP for objectives. 10VP at the end if four or more are decoyed."],
   ["Locate and Deny","Start by placing five operation markers outside your zone. 4VP for destroying enemies near objectives and 4VP for holding a lone marker. From round 2: 4VP for objectives. 5VP at the end for the lone-marker condition."]],
  "Reconnaissance":[
   ["Reconnaissance Sweep","3VP (6VP) for units in three (four) table quarters away from the centre, and 1VP per enemy destroyed. From round 2: 3VP for objectives."],
-  ["Triangulation","From round 2: 4VP for objectives and 3, 6 or 10VP for one, two or three-plus triangulated objectives. 10VP at the end for four or more."],
+  ["Triangulation","From round 2: 4VP for objectives and 3, 6 or 10VP at the end of your turn for one, two or three-plus triangulated objectives. 10VP at the end of the battle for controlling four or more."],
   ["Surveil the Foe","4VP for surveilling enemies not covered by marked objectives. From round 2: 4VP for objectives and 4VP for more than they hold. 5VP if no enemy markers remain."],
   ["Gather Intel","Round 1: 6VP for a central objective. From round 2: 4VP for objectives and 7VP per unit that completes Extract Intelligence. At the end: 5VP for three or more markers and 5VP for a marker near their home objective."],
   ["Search and Scour","3VP for a central objective and 2VP for destroying enemies in terrain areas. From round 2: 4VP per objective. 5VP at the end if no enemies are wholly in your territory."]],
  "Priority Assets":[
   ["Secure Asset","4VP for securing an asset and 2VP for destroying enemies near central objectives. From round 2: 4VP for objectives and 4VP for three or more."],
   ["Vital Link","2VP for a central objective plus 1VP per marker near it. From round 2: 4VP for objectives and 4VP more if one is central. 10VP at the end for their home objective."],
-  ["Extract Relic","4VP for a sensor sweep this turn, 3VP for destroying enemies near objectives, and 4VP for a lone enemy marker you exclusively contest. From round 2: 4VP per objective. 5VP at the end for the same marker condition."],
-  ["Vanguard Operation","4VP for a vanguard operation this turn and 2VP for destroying enemies. From round 2: 4VP per objective. 10VP at the end for their home objective."],
-  ["Sabotage","3VP per unit that commits sabotage (+2VP if near objectives in their territory). From round 2: 4VP per objective."]]
+  ["Extract Relic","4VP for a sensor sweep this turn, 3VP for destroying enemies near objectives, and 4VP for a lone enemy marker you exclusively contest. From round 2: 4VP if you hold a non-home objective. 5VP at the end for the same marker condition."],
+  ["Vanguard Operation","4VP for a vanguard operation this turn and 2VP for destroying enemies. From round 2: 4VP if you hold a non-home objective. 10VP at the end for their home objective."],
+  ["Sabotage","3VP per unit that commits sabotage (+2VP if near objectives in their territory). From round 2: 4VP if you hold a non-home objective."]]
 };
 var DEPS=["Tipping Point","Sweeping Engagement","Search and Destroy","Hammer and Anvil","Dawn of War","Crucible of Battle"];
 /* Deployment diagrams: redrawn from the Mission Deck 2026-27 Deployment cards. Board is 44 x 60 inches, units are inches. */
@@ -3623,21 +3623,21 @@ var PQ={
 "Battlefield Dominance":[B(MORE,2,[1,2]),N("Objectives you control",3,R2),B("You also control your home objective",0,R2,{flag:1}),N("Of those, non-home objectives (+2 each while you hold your home objective)",2,R2,{req:2})],
 "Immovable Object":[B("You control one or more central objectives",3),N("Non-home objectives you control",5,R2)],
 "Determined Acquisition":[B("You control a non-home objective you did not control at the start of the turn",2),N("Non-home objectives you control",3,R2),N("Of those, how many are in your opponent\u2019s territory",3,R2)],
-"Purge and Secure":[B("Enemy units were destroyed this turn by a unit within range of an objective, or ones that started in range were destroyed",3),N("Non-home objectives you control",4,R2),B("You control a non-home objective you did not control at the start of the turn",3)],
+"Purge and Secure":[B("Enemy units were destroyed this turn by a unit within range of an objective, or ones that started in range were destroyed",3),N("Non-home objectives you control",4,R2),B("You control a non-home objective you did not control at the start of the turn",3,R2)],
 "Inescapable Dominion":[B("You control three or more objectives",4),B("You control two or more objectives",5,R2),B(MORE,4,R2),B("You control your opponent\u2019s home objective",5,null,E)],
-"Unstoppable Force":[B("One or more enemy units were destroyed this turn",3),N("Non-home objectives you control",4,R2),B("You control a non-home objective you did not control at the start of the turn",3),B("You control one or more central objectives",5,null,E)],
-"Meatgrinder":[B("Enemy units were destroyed this turn",3),B(NH,4,R2),B("More enemy units were destroyed this turn than your units were destroyed last turn",5,R2),B("You control your opponent\u2019s home objective",5,null,E)],
+"Unstoppable Force":[B("One or more enemy units were destroyed this turn",3),N("Non-home objectives you control",4,R2),B("You control a non-home objective you did not control at the start of the turn",3,R2),B("You control one or more central objectives",5,null,E)],
+"Meatgrinder":[B("Enemy units were destroyed this turn",3),B(NH,4,R2),B("More enemy units were destroyed this turn than your units were destroyed last turn",5,R2),B("You control your opponent\u2019s home objective",5,R2)],
 "Punishment":[B("One or more condemned enemy units left the battlefield this turn",5),B(NH,4,R2),B(MORE,5,R2),B("You control your opponent\u2019s home objective",8,null,E)],
 "Consecrate":[C("Objectives you have consecrated",[["None",0],["One or two",3],["Three or more",6]]),B(NH,4,R2),B(MORE,4,R2),B("Your opponent\u2019s home objective is consecrated",5,null,E)],
-"Destroyer\u2019s Wrath":[B("Enemy units were destroyed this turn",3),B(NH,4,R2),B("You control more objectives than your opponent (6VP)",6,R2),B("More enemy units were destroyed this turn than your units were destroyed last turn",4)],
+"Destroyer\u2019s Wrath":[B("Enemy units were destroyed this turn",3),B(NH,4,R2),B("You control more objectives than your opponent (6VP)",6,R2),B("More enemy units were destroyed this turn than your units were destroyed last turn",4,R2)],
 "Death Trap":[N("Terrain areas you trapped this turn",2),N("Of those, how many contain an objective",3),B("Enemy units that started the turn in a trapped area were destroyed",3),B(NH,4,R2)],
-"Delaying Action":[N("Enemy units destroyed this turn",2),B(NH,4,R2),B("You control a central and an expansion objective",3)],
+"Delaying Action":[N("Enemy units destroyed this turn",2),B(NH,4,R2),B("You control a central and an expansion objective",3,R2)],
 "Outmanoeuvre":[B("You control your opponent\u2019s home objective",10),N("Non-home objectives you control (round 1: 4VP each)",4,[1,1]),N("Non-home objectives you control (rounds 2 and 3: 5VP each)",5,[2,3]),N("Non-home objectives you control (round 4 onwards: 6VP each)",6,[4,5])],
 "Smoke and Mirrors":[N("Objectives you have decoyed",2),N("Of those, how many are in your opponent\u2019s territory",2),B(NH,4,R2),B("Four or more objectives are decoyed",10,null,E)],
 "Locate and Deny":[B("Enemy units that started the turn in range of an objective were destroyed",4),B("Only one of your operation markers is on the battlefield, your unit shares its terrain area, and no enemies are in it",4),B(NH,4,R2),B("The same single-marker condition holds",5,null,E)],
 "Reconnaissance Sweep":[C("Your units wholly in table quarters, not within 6\u2033 of the centre",[["Fewer than three quarters",0],["Three or more units in three different quarters",3],["Four or more units in four different quarters",6]]),N("Enemy units destroyed this turn",1),B("You control one or more non-home objectives",3,R2)],
 "Triangulation":[B(NH,4,R2),C("Objectives you have triangulated",[["None",0],["One",3],["Two",6],["Three or more",10]],R2),B("You control four or more objectives",10,null,E)],
-"Surveil the Foe":[B("Enemy units were surveilled this turn (not all covered by objectives with markers)",4),B(NH,4,R2),B(MORE,4,R2),B("None of your opponent\u2019s operation markers are on the battlefield",5)],
+"Surveil the Foe":[B("Enemy units were surveilled this turn (not all covered by objectives with markers)",4),B(NH,4,R2),B(MORE,4,R2),B("None of your opponent\u2019s operation markers are on the battlefield",5,R2)],
 "Gather Intel":[B("You control one or more central objectives",6,[1,1]),B(NH,4,R2),N("Units that completed Extract Intelligence this turn",7,R2),B("Three or more of your operation markers are on the battlefield",5,null,E),B("One of your markers is within range of your opponent\u2019s home objective",5,null,E)],
 "Search and Scour":[B("You control one or more central objectives",3),B("Enemy units that started the turn in a terrain area were destroyed",2),N("Non-home objectives you control",4,R2),B("No enemy units are wholly within your territory",5,null,E)],
 "Secure Asset":[B("A friendly unit secured the asset this turn",4),B("Enemy units that started the turn in range of a central objective were destroyed",2),B(NH,4,R2),B("You control three or more objectives",4,R2)],
