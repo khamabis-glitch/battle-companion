@@ -1010,8 +1010,25 @@ function renderArmy0(){
   var dn=[A.det,A.det2].filter(Boolean);
   h+='<div class="card"><h2>Detachment</h2>'+(dn.length?dn.map(function(n){return '<div style="font-size:13px;margin:2px 0"><b>'+esc(n)+'</b></div>'}).join("")+(A.enh.length?'<ul style="margin:6px 0 0">'+A.enh.map(function(n){var id=(A.enhTo||{})[n],w=id?nameOf(id):"";return '<li style="font-size:13px">'+esc(n)+' <span style="color:var(--mute)">('+enhPts(n)+' pts'+(w?', on '+esc(w):', not given to anyone yet')+')</span></li>'}).join("")+'</ul>':'<div class="foot" style="margin:4px 0 0">No enhancements taken.</div>'):'<div class="foot" style="margin:0">No detachment chosen yet.</div>')+'<button class="btn sm" data-ar="gomatch" style="margin-top:8px">Choose detachment and enhancements on the Matchup page (Army tab)</button><p class="foot" style="margin:6px 0 0">Enhancement points still count toward your army total.</p></div>';
   h+='<div class="note">This builder checks the total and the copy limit. It does not check every list rule, so double-check with your official app before a real game.</div>';
+  h+='<div class="card"><h2>Back up and restore</h2><p class="foot" style="margin:0 0 6px">Your armies and battle progress live only on this device. Make a backup before deleting the Home Screen icon or clearing Safari, then paste it back in afterwards.</p><textarea id="bkt" rows="3" placeholder="Backup text appears here. To restore, paste it here." style="width:100%;font-size:12px;font-family:var(--mono);background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px"></textarea><div style="display:flex;gap:8px;margin-top:8px"><button class="btn pri" data-bk="make">Make backup</button><button class="btn" data-bk="restore">Restore</button></div><div id="bkm" class="foot" style="margin-top:6px"></div></div>';
   main.innerHTML=h;
 }
+function bkKeys(){var o=[];try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(/^(templar\.|bc2\.)/.test(k))o.push(k)}}catch(e){}return o}
+main.addEventListener("click",function(e){
+  var t=e.target.closest("button");if(!t||!t.dataset.bk)return;
+  var ta=document.getElementById("bkt"),m=document.getElementById("bkm");if(!ta||!m)return;
+  if(t.dataset.bk==="make"){
+    var o={app:"battle-companion",v:1,d:{}};bkKeys().forEach(function(k){o.d[k]=localStorage.getItem(k)});
+    ta.value=JSON.stringify(o);ta.focus();ta.select();
+    var ok=false;try{navigator.clipboard.writeText(ta.value).then(function(){m.textContent="Backup made and copied. Paste it somewhere safe, like Notes."},function(){m.textContent="Backup made. Select all the text above and copy it, then paste it into Notes."});ok=true}catch(x){}
+    if(!ok)m.textContent="Backup made. Select all the text above and copy it, then paste it into Notes."}
+  if(t.dataset.bk==="restore"){
+    var o;try{o=JSON.parse(ta.value)}catch(x){o=null}
+    if(!o||o.app!=="battle-companion"||!o.d){m.textContent="That doesn't look like a backup. Paste the whole backup text into the box first.";return}
+    if(!window._bkc){window._bkc=1;t.textContent="Tap again to replace what is on this device";setTimeout(function(){window._bkc=0;t.textContent="Restore"},4000);return}
+    window._bkc=0;try{Object.keys(o.d).forEach(function(k){if(/^(templar\.|bc2\.)/.test(k)&&typeof o.d[k]==="string")localStorage.setItem(k,o.d[k])});m.textContent="Restored. Reloading\u2026";setTimeout(function(){location.reload()},400)}catch(x){m.textContent="Could not restore: "+x.message}}
+});
+try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}
 main.addEventListener("click",function(e){
   if(tab!=="army")return;
   var t=e.target.closest("button");if(!t||!t.dataset.ar)return;
