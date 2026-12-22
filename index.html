@@ -3456,7 +3456,7 @@ function renderUnits(){syncFac();assignCalls();bClean();A.bat=A.bat||{hp:{},wm:{
     var rl=(u&&/Grimaldus/.test(u.n)&&typeof relicOn==="function")?relicOn():"";
     if(u)h+='<div class="stats">'+[["M",u.m],["T",rl==="tough"?(parseInt(u.t)+1)+"*":u.t],["SV",u.sv],["W",u.w],["OC",u.oc]].map(function(s){return '<div><small>'+s[0]+'</small><b>'+esc(s[1])+'</b></div>'}).join("")+'</div>';
     if(en)h+=enhBadge(en);
-    if(rl)h+='<p class="foot" style="margin:6px 0;color:var(--gold)"><b>Temple Relic active this round:</b> '+esc(relicName(rl))+'. '+(rl==="tough"?"Toughness is raised in the stats above.":rl==="ap"?"The melee AP in the table is already improved.":"Use it on your Advance and charge rolls.")+'</p>';
+    if(rl)h+='<p class="foot" style="margin:6px 0;color:var(--gold)"><b>Temple Relic active:</b> '+esc(relicName(rl))+'. '+(rl==="tough"?"Toughness is raised in the stats above.":rl==="ap"?"The melee AP in the table is already improved.":"Use it on your Advance and charge rolls.")+'</p>';
     h+='<h3>Weapons you have</h3>';
     if(rows&&rows.length)h+=bTable(rows,crus)+enhLegend(x);
     else if(u)h+='<p>'+esc(uWp(u))+'</p>';
@@ -3931,19 +3931,20 @@ setTimeout(wUndoBtn,0);
 /* ===== Grimaldus: Temple Relics pick, per round ===== */
 var RELIC=[["adv","+1 Advance and charge","Advance and charge rolls get +1 this round."],["tough","+1 Toughness","Grimaldus is Toughness 6 this round."],["ap","+1 AP in melee","His melee attacks get +1 AP this round (AP -2 becomes -3)."]];
 function relicHas(){return curArmy().list.some(function(x){return /Grimaldus/.test(x.name)})}
-function relicRd(){try{return wRound()}catch(e){return S.round}}
-function relicOn(){if(!relicHas())return "";W.relic=W.relic||{};return W.relic[relicRd()]||""}
+function relicOn(){if(!relicHas()||!W.rl)return "";var q=wSeq(),cur=q.indexOf(W.at),st=W.rl.i,nx=q.length;
+  for(var i=st+1;i<q.length;i++)if(/:m:0$/.test(q[i])){nx=i;break}
+  return(cur>=st&&cur<nx)?W.rl.o:""}
 function relicName(o){var r=RELIC.filter(function(q){return q[0]===o})[0];return r?r[1]:""}
 var cmdAbilOld4=cmdAbil;
 cmdAbil=function(){var s=cmdAbilOld4();if(!relicHas()||typeof W==="undefined")return s;
   s=s.replace(/<div class="chk"><input[^>]*><label[^>]*><b>[^<]*<\/b> Temple Relics[\s\S]*?<\/label><\/div>/,"");
   var cur=relicOn();
-  var box='<div class="chk" style="display:block"><b>Chaplain Grimaldus. Temple Relics:</b> choose one for this round. It stays active until your next Command phase.<div class="chips" style="margin:6px 0">'
+  var box='<div class="chk" style="display:block"><b>Chaplain Grimaldus. Temple Relics:</b> choose one. It lasts through your turn and the opponent&#39;s turn, until your next Command phase.<div class="chips" style="margin:6px 0">'
    +RELIC.map(function(q){return '<button data-w="relic" data-o="'+q[0]+'" aria-pressed="'+(cur===q[0])+'">'+q[1]+'</button>'}).join("")+'</div>'
    +(cur?'<p class="foot" style="margin:0">Active: '+esc(RELIC.filter(function(q){return q[0]===cur})[0][2])+' Your datasheet and the Clash calculator use it.</p>':'<p class="foot" style="margin:0">Nothing picked yet this round.</p>')+'</div>';
   return s+box};
 var wH2Relic=wH2;
-wH2=function(a,t){if(a==="relic"){W.relic=W.relic||{};var r=relicRd();if(W.relic[r]===t.dataset.o)delete W.relic[r];else W.relic[r]=t.dataset.o;return true}return wH2Relic(a,t)};
+wH2=function(a,t){if(a==="relic"){if(relicOn()===t.dataset.o)delete W.rl;else W.rl={o:t.dataset.o,i:wSeq().indexOf(W.at)};return true}return wH2Relic(a,t)};
 var bRowsRelic=bRows;
 bRows=function(x,lv){var rows=bRowsRelic(x,lv);if(!rows||!/Grimaldus/.test(x.name)||relicOn()!=="ap")return rows;
   return rows.map(function(w){if(w.t!=="m")return w;var c={};for(var k in w)c[k]=w[k];c.ap=w.ap-1;return c})};
