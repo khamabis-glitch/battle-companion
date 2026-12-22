@@ -3453,8 +3453,10 @@ function renderUnits(){syncFac();assignCalls();bClean();A.bat=A.bat||{hp:{},wm:{
     var u=UNITS.filter(function(q){return q.n===x.name})[0],lv=bLive(x),en=enhOf(x.id),crus=u&&u.id==="crus";
     var rows=null;try{rows=bRows(x,lv)}catch(e){}
     h+='<details class="card bt"><summary><h2>'+esc(unitName(x))+'</h2><span class="pill">'+esc(x.label||"")+'</span>'+(A.warlord===x.id?'<span class="pill gold">Warlord</span>':'')+(lv.dead?'<span class="pill red">destroyed</span>':'')+'</summary>';
-    if(u)h+='<div class="stats">'+[["M",u.m],["T",u.t],["SV",u.sv],["W",u.w],["OC",u.oc]].map(function(s){return '<div><small>'+s[0]+'</small><b>'+esc(s[1])+'</b></div>'}).join("")+'</div>';
+    var rl=(u&&/Grimaldus/.test(u.n)&&typeof relicOn==="function")?relicOn():"";
+    if(u)h+='<div class="stats">'+[["M",u.m],["T",rl==="tough"?(parseInt(u.t)+1)+"*":u.t],["SV",u.sv],["W",u.w],["OC",u.oc]].map(function(s){return '<div><small>'+s[0]+'</small><b>'+esc(s[1])+'</b></div>'}).join("")+'</div>';
     if(en)h+=enhBadge(en);
+    if(rl)h+='<p class="foot" style="margin:6px 0;color:var(--gold)"><b>Temple Relic active this round:</b> '+esc(relicName(rl))+'. '+(rl==="tough"?"Toughness is raised in the stats above.":rl==="ap"?"The melee AP in the table is already improved.":"Use it on your Advance and charge rolls.")+'</p>';
     h+='<h3>Weapons you have</h3>';
     if(rows&&rows.length)h+=bTable(rows,crus)+enhLegend(x);
     else if(u)h+='<p>'+esc(uWp(u))+'</p>';
@@ -3721,6 +3723,7 @@ wSteps=function(r,p,skip){if(p===0)skip=/Resolve any rules that trigger/;return 
 var wCommandOld=wCommand;
 wCommand=function(r){var h=wCommandOld(r),Ar=curArmy(),todo=[],isBt=FAC==="bt";
   if(isBt&&r===1&&wHasVow()&&!S.vow)todo.push("Pick your Templar Vow");
+  if(typeof relicHas==="function"&&relicHas()&&!relicOn())todo.push("Grimaldus: choose a Temple Relic");
   if(isBt&&!W.doc[r]&&DOCT.some(function(d){return !S.doc[d[0]]}))todo.push("Pick a Combat Doctrine for this turn");
   wAlive().forEach(function(x){if((W.bs[x.id]||wHalf(x))&&!(W.bst[r]||{})[x.id])todo.push("Battle-shock test: "+unitName(x).replace(/[\s\u00b7]+$/,""))});
   var d=D_.createElement("div");d.innerHTML=h;
@@ -3924,6 +3927,30 @@ main.addEventListener("change",function(e){
 var renderOld4=render;
 render=function(){if(tab==="dice")return renderDice();if(tab==="objs")return renderObjs();if(tab==="hist")return renderHist();return renderOld4()};
 setTimeout(wUndoBtn,0);
+
+/* ===== Grimaldus: Temple Relics pick, per round ===== */
+var RELIC=[["adv","+1 Advance and charge","Advance and charge rolls get +1 this round."],["tough","+1 Toughness","Grimaldus is Toughness 6 this round."],["ap","+1 AP in melee","His melee attacks get +1 AP this round (AP -2 becomes -3)."]];
+function relicHas(){return curArmy().list.some(function(x){return /Grimaldus/.test(x.name)})}
+function relicRd(){try{return wRound()}catch(e){return S.round}}
+function relicOn(){if(!relicHas())return "";W.relic=W.relic||{};return W.relic[relicRd()]||""}
+function relicName(o){var r=RELIC.filter(function(q){return q[0]===o})[0];return r?r[1]:""}
+var cmdAbilOld4=cmdAbil;
+cmdAbil=function(){var s=cmdAbilOld4();if(!relicHas()||typeof W==="undefined")return s;
+  s=s.replace(/<div class="chk"><input[^>]*><label[^>]*><b>[^<]*<\/b> Temple Relics[\s\S]*?<\/label><\/div>/,"");
+  var cur=relicOn();
+  var box='<div class="chk" style="display:block"><b>Chaplain Grimaldus. Temple Relics:</b> choose one for this round. It stays active until your next Command phase.<div class="chips" style="margin:6px 0">'
+   +RELIC.map(function(q){return '<button data-w="relic" data-o="'+q[0]+'" aria-pressed="'+(cur===q[0])+'">'+q[1]+'</button>'}).join("")+'</div>'
+   +(cur?'<p class="foot" style="margin:0">Active: '+esc(RELIC.filter(function(q){return q[0]===cur})[0][2])+' Your datasheet and the Clash calculator use it.</p>':'<p class="foot" style="margin:0">Nothing picked yet this round.</p>')+'</div>';
+  return s+box};
+var wH2Relic=wH2;
+wH2=function(a,t){if(a==="relic"){W.relic=W.relic||{};var r=relicRd();if(W.relic[r]===t.dataset.o)delete W.relic[r];else W.relic[r]=t.dataset.o;return true}return wH2Relic(a,t)};
+var bRowsRelic=bRows;
+bRows=function(x,lv){var rows=bRowsRelic(x,lv);if(!rows||!/Grimaldus/.test(x.name)||relicOn()!=="ap")return rows;
+  return rows.map(function(w){if(w.t!=="m")return w;var c={};for(var k in w)c[k]=w[k];c.ap=w.ap-1;return c})};
+var cSideRelic=cSide;
+cSide=function(u,si,lo){var d=cSideRelic(u,si,lo);if(u.id==="grim"&&relicOn()==="tough")d.T=u.T+1;return d};
+var cRunRelic=cRun;
+cRun=function(A,Dm,type,close){if(A.id==="grim"&&type==="m"&&relicOn()==="ap"){var B={};for(var k in A)B[k]=A[k];B.lo={n:A.lo.n,w:A.lo.w.map(function(w){if(w.t!=="m")return w;var c={};for(var k2 in w)c[k2]=w[k2];c.ap=w.ap-1;return c})};A=B}return cRunRelic(A,Dm,type,close)};
 
 useFac((A&&A.fac)||"bt");
 setTab(tab);
