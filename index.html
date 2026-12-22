@@ -72,6 +72,7 @@ body.fac-nec .card{border-top-color:#2fbf71}
 <div class="subnav" id="subnav" hidden></div>
 <nav class="tabs" id="tabs" aria-label="Sections">
   <button data-g="play" class="on">Play</button>
+  <button data-g="hand">Cards</button>
   <button data-g="army">Army</button>
   <button data-g="units">Units</button>
   <button data-g="rules">Rules</button>
@@ -370,6 +371,8 @@ body.fac-gen .card.bt{background:#0a1220;border-color:#26405f;border-left-color:
 .wtodo.ok{border-color:#3b8a4e}
 .wbody .tr{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:4px}
 .wbody .tr .big{font-family:var(--mono);font-weight:600;font-size:20px;line-height:1;flex:1;text-align:center}
+
+.tabs{grid-template-columns:repeat(6,1fr)!important}.tabs button{font-size:12px!important;letter-spacing:.01em!important}
 </style>
 
 <script>
@@ -708,7 +711,7 @@ function enhMax(){return A.size>=2000?4:2}
 /* ---------- RENDER ---------- */
 var main=$("#main"), tab="wiz", uFilter="All", shown={};
 
-var GRP={play:[["wiz","Guide"]],army:[["army","My list"],["match","Matchup"]],units:[["units","Datasheets"],["clash","Clash"]],rules:[["rules","Rules"],["cards","Mission cards"],["setup","Setup plan"],["game","Casualties"]],tools:[["dice","Dice"],["objs","Objectives"],["hist","History"]]};
+var GRP={play:[["wiz","Guide"]],hand:[["hand","Cards in play"]],army:[["army","My list"],["match","Matchup"]],units:[["units","Datasheets"],["clash","Clash"]],rules:[["rules","Rules"],["cards","Mission cards"],["setup","Setup plan"],["game","Casualties"]],tools:[["dice","Dice"],["objs","Objectives"],["hist","History"]]};
 function grpOf(t){for(var g in GRP)if(GRP[g].some(function(x){return x[0]===t}))return g;return "army"}
 var LASTV={};
 function setTab(t){tab=t;var g=grpOf(t);LASTV[g]=t;$$("#tabs button").forEach(function(b){b.classList.toggle("on",b.dataset.g===g)});var sn=$("#subnav");if(GRP[g].length>1){sn.hidden=false;sn.innerHTML=GRP[g].map(function(x){return '<button data-v="'+x[0]+'" class="'+(x[0]===t?"on":"")+'">'+x[1]+'</button>'}).join("")}else{sn.hidden=true;sn.innerHTML=""}render();main.scrollTop=0}
@@ -1635,7 +1638,7 @@ function renderCards(){syncFac();
   h+='<div class="card"><button class="btn sm" data-sc="reset-all">Clear all cards</button></div>';
   h+='<p class="foot">Unofficial fan guide. Card names and rules belong to Games Workshop. These are short summaries in my own words from the Wahapedia page for the 11th edition Mission Deck 2026-27, and they may have mistakes. The real cards and your official app win.</p>';
   main.innerHTML=h}
-function scRender(){if(tab==="wiz"){var st0=main.scrollTop;renderWiz();main.scrollTop=st0;return}var st=main.scrollTop,op=[].map.call(main.querySelectorAll("details"),function(d){return d.open});renderCards();[].forEach.call(main.querySelectorAll("details"),function(d,i){if(op[i])d.open=true});main.scrollTop=st}
+function scRender(){if(tab==="wiz"||tab==="hand"){var st0=main.scrollTop;if(tab==="wiz")renderWiz();else renderHand();main.scrollTop=st0;return}var st=main.scrollTop,op=[].map.call(main.querySelectorAll("details"),function(d){return d.open});renderCards();[].forEach.call(main.querySelectorAll("details"),function(d,i){if(op[i])d.open=true});main.scrollTop=st}
 function scDraw(p){
   var s=scSec(p),got=0,notes=[],tries=0;
   while(got<2&&s.deck.length&&tries<40){tries++;var i=s.deck.pop();
@@ -1643,7 +1646,7 @@ function scDraw(p){
     s.hand.push(i);got++}
   s.msg=notes.join(". ")}
 main.addEventListener("click",function(e){
-  if(tab!=="cards"&&tab!=="wiz")return;
+  if(tab!=="cards"&&tab!=="wiz"&&tab!=="hand")return;
   var t=e.target.closest("button");if(!t||!t.dataset.sc)return;
   var a=t.dataset.sc,m;
   if(m=a.match(/^fd-([ab])-(.+)$/)){
@@ -3357,7 +3360,7 @@ function wVp(r){var h=wResBlock(r),mode=W.sec==="fix"?"Fixed":"Tactical",v=W.vp[
   h+='<p class="foot" style="margin:8px 0 4px">'+(pc?'Read your VP for this round off the card, using the text above.':'Enter the VP your primary card gives you this round.')+' The card text here is my short summary, so this VP is typed in. Maximum 15 per round.</p><div class="tr"><button class="btn sm" data-w="pv" data-r="'+r+'" data-d="-1">&minus;</button><div class="big">'+p+'</div><button class="btn sm" data-w="pv" data-r="'+r+'" data-d="1">+</button></div></div>';
   h+='<div class="card"><h2>Your secondary missions ('+mode+')</h2>';
   if(W.sec==="fix"){if(!W.fx.length)h+='<p class="foot">You picked Fixed but have not chosen your two cards. Use Jump to go back to the Secondary missions step.</p>';else h+='<p class="foot">Your fixed cards. Answer the questions for each.</p>'}
-  else{h+='<p class="foot" style="margin:0 0 4px">Tap the cards you are scoring this round.</p><div class="chips wcol">'+SECS.map(function(c,i){var on=(W.hand[r]||[]).indexOf(i)>-1;return '<button data-w="hand" data-r="'+r+'" data-c="'+i+'" aria-pressed="'+on+'">'+esc(c[0])+'</button>'}).join("")+'</div>'}
+  else{h+='<p class="foot" style="margin:0 0 4px">Tap the cards you are scoring this round. Only your drawn cards are listed.</p>'+(function(){var hd=scSec("a").hand,sel=(W.hand[r]||[]),ids=hd.concat(sel.filter(function(i){return hd.indexOf(i)<0}));return ids.length?'<div class="chips wcol">'+ids.map(function(i){var on=sel.indexOf(i)>-1;return '<button data-w="hand" data-r="'+r+'" data-c="'+i+'" aria-pressed="'+on+'">'+esc(SECS[i][0])+'</button>'}).join("")+'</div>':'<p class="foot">No cards drawn yet. Draw them in your Command phase, or on the Cards tab.</p>'})()}
   wActive(r).forEach(function(c){var d=SQ[SECS[c][0]];h+='<div class="wsc"><h3>'+esc(SECS[c][0])+' <span class="pill gold">'+wCardVp(r,c)+' VP</span></h3><p class="foot" style="margin:0 0 4px">'+esc(SECS[c][1])+'</p>';
     if(d)d.q.forEach(function(q,qi){h+=wQ(r,c,qi,q)});h+='</div>'});
   h+='<p><b>Secondary VP this round:</b> '+wSecR(r)+' (max 15 per round)</p></div>';
@@ -3955,7 +3958,7 @@ cRun=function(A,Dm,type,close){if(A.id==="grim"&&type==="m"&&relicOn()==="ap"){v
 
 /* ===== tactical secondary deck inside the Command phase ===== */
 var scDrawWiz=scDraw;
-scDraw=function(p){if(tab!=="wiz")return scDrawWiz(p);var sr=S.round;S.round=wRound();scDrawWiz(p);S.round=sr;S.done["w"+wRound()+"_sec"]=true;persist()};
+scDraw=function(p){if(tab!=="wiz"&&tab!=="hand")return scDrawWiz(p);var sr=S.round;S.round=wRound();scDrawWiz(p);S.round=sr;S.done["w"+wRound()+"_sec"]=true;persist()};
 var wCommandSec=wCommand;
 wCommand=function(r){var h=wCommandSec(r);if(W.sec!=="tac")return h;
   var s=scSec("a");s.mode="t";
@@ -3963,6 +3966,28 @@ wCommand=function(r){var h=wCommandSec(r);if(W.sec!=="tac")return h;
   var box='<div class="card"><h2>Your tactical secondary cards</h2>'+pane+'</div>';
   var m='(see the setup rules).</label></div>';var i=h.indexOf(m);
   return i<0?h+box:h.slice(0,i+m.length)+box+h.slice(i+m.length)};
+
+/* ===== Cards tab: everything in play right now ===== */
+function renderHand(){syncFac();var r=wRound(),h='';
+  var s=scSec("a"),pm=PMS[SU.mine]||[],pc=pm.filter(function(x){return x[0]===W.pm})[0],tac=W.sec!=="fix";
+  h+='<div class="card"><h2>Cards in play</h2><p class="foot" style="margin:0">Round '+r+'. Only what is active right now. Draw and discard here or in the Command phase, it is the same deck.</p></div>';
+  h+='<div class="card"><h2>Primary mission</h2>';
+  if(pc)h+='<div class="stg"><div class="stt"><b>'+esc(pc[0])+'</b></div><div class="mut">'+esc(pc[1])+'</div></div>';
+  else h+='<p class="foot">'+(pm.length?'Pick your primary card in the round scoring step.':'Pick your Force Disposition in the setup steps.')+'</p>';
+  if(SU.mine)h+='<p class="foot" style="margin:4px 0 0">Your Disposition: '+esc(SU.mine)+(SU.theirs?'. Theirs: '+esc(SU.theirs):'')+'.</p>';
+  h+='</div>';
+  h+='<div class="card"><h2>Secondary missions ('+(tac?'Tactical':'Fixed')+')</h2>';
+  if(!tac){(W.fx||[]).forEach(function(i){if(SECS[i])h+=scCard(i)});if(!(W.fx||[]).length)h+='<p class="foot">No Fixed cards chosen yet.</p>'}
+  else{s.mode="t";var pane=scSecPane("a").replace(/^<div class="chips">[\s\S]*?<\/div>/,"");h+=pane}
+  h+='</div>';
+  var ex=[];
+  if(S.vow){var v=DETS[0].vows.filter(function(q){return q[0]===S.vow})[0];if(v)ex.push(['Vow: '+v[0],v[1]])}
+  var dn=(W.doc||{})[r];if(dn){var d=DOCT.filter(function(q){return q[0]===dn})[0];if(d)ex.push(['Doctrine: '+d[0],d[1]])}
+  var ro=relicOn();if(ro)ex.push(['Temple Relic: '+relicName(ro),RELIC.filter(function(q){return q[0]===ro})[0][2]]);
+  if(ex.length)h+='<div class="card"><h2>Other active effects</h2>'+ex.map(function(e){return '<div class="stg"><div class="stt"><b>'+esc(e[0])+'</b></div><div class="mut">'+esc(e[1])+'</div></div>'}).join("")+'</div>';
+  main.innerHTML=h}
+var renderOld5=render;
+render=function(){if(tab==="hand")return renderHand();return renderOld5()};
 
 useFac((A&&A.fac)||"bt");
 setTab(tab);
